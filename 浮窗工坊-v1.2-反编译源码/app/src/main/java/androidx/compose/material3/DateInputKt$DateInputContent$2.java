@@ -1,0 +1,68 @@
+package androidx.compose.material3;
+
+import androidx.compose.p000ui.Modifier;
+import androidx.compose.p000ui.semantics.SemanticsModifierKt;
+import androidx.compose.p000ui.semantics.SemanticsPropertiesKt;
+import androidx.compose.p000ui.semantics.SemanticsPropertyReceiver;
+import androidx.compose.runtime.Composer;
+import androidx.compose.runtime.ComposerKt;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+
+/* compiled from: DateInput.kt */
+@Metadata(m218k = 3, m219mv = {2, 0, 0}, m221xi = 48)
+/* loaded from: classes.dex */
+final class DateInputKt$DateInputContent$2 implements Function2<Composer, Integer, Unit> {
+    final /* synthetic */ String $labelText;
+    final /* synthetic */ String $pattern;
+
+    DateInputKt$DateInputContent$2(String str, String str2) {
+        this.$labelText = str;
+        this.$pattern = str2;
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+        invoke(composer, num.intValue());
+        return Unit.INSTANCE;
+    }
+
+    public final void invoke(Composer composer, int i) {
+        ComposerKt.sourceInformation(composer, "C95@4215L47,93@4136L141:DateInput.kt#uh7d8r");
+        if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
+            composer.skipToGroupEnd();
+            return;
+        }
+        if (ComposerKt.isTraceInProgress()) {
+            ComposerKt.traceEventStart(-752164549, i, -1, "androidx.compose.material3.DateInputContent.<anonymous> (DateInput.kt:93)");
+        }
+        String str = this.$labelText;
+        Modifier.Companion companion = Modifier.INSTANCE;
+        ComposerKt.sourceInformationMarkerStart(composer, -1275622838, "CC(remember):DateInput.kt#9igjgp");
+        boolean changed = composer.changed(this.$labelText) | composer.changed(this.$pattern);
+        final String str2 = this.$labelText;
+        final String str3 = this.$pattern;
+        Object rememberedValue = composer.rememberedValue();
+        if (changed || rememberedValue == Composer.INSTANCE.getEmpty()) {
+            rememberedValue = new Function1() { // from class: androidx.compose.material3.DateInputKt$DateInputContent$2$$ExternalSyntheticLambda0
+                @Override // kotlin.jvm.functions.Function1
+                public final Object invoke(Object obj) {
+                    return DateInputKt$DateInputContent$2.invoke$lambda$1$lambda$0(str2, str3, (SemanticsPropertyReceiver) obj);
+                }
+            };
+            composer.updateRememberedValue(rememberedValue);
+        }
+        ComposerKt.sourceInformationMarkerEnd(composer);
+        TextKt.m2922TextNvy7gAk(str, SemanticsModifierKt.semantics$default(companion, false, (Function1) rememberedValue, 1, null), 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer, 0, 0, 262140);
+        if (ComposerKt.isTraceInProgress()) {
+            ComposerKt.traceEventEnd();
+        }
+    }
+
+    static final Unit invoke$lambda$1$lambda$0(String str, String str2, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+        SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str + ", " + str2);
+        return Unit.INSTANCE;
+    }
+}

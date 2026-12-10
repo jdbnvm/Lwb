@@ -1,0 +1,44 @@
+package kotlin.p015io.path;
+
+import com.reandroid.dex.sections.Marker;
+import kotlin.Metadata;
+import kotlin.enums.EnumEntries;
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: PathWalkOption.kt */
+@Metadata(m216d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006Ê\u0001\u0010\b\b\u0012\f\b\t\u0012\b\b\fJ\u0004\b\t0\nÊ\u0001\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r¨\u0006\u0007"}, m217d2 = {"Lkotlin/io/path/PathWalkOption;", "", "<init>", "(Ljava/lang/String;I)V", "INCLUDE_DIRECTORIES", "BREADTH_FIRST", "FOLLOW_LINKS", "kotlin-stdlib-jdk7", "Lkotlin/WasExperimental;", "markerClass", "Lkotlin/io/path/ExperimentalPathApi;", "Lkotlin/SinceKotlin;", Marker.VERSION, "2.1"}, m218k = 1, m219mv = {2, 4, 0}, m221xi = 48)
+/* loaded from: classes2.dex */
+public final class PathWalkOption {
+    private static final /* synthetic */ EnumEntries $ENTRIES;
+    private static final /* synthetic */ PathWalkOption[] $VALUES;
+    public static final PathWalkOption INCLUDE_DIRECTORIES = new PathWalkOption("INCLUDE_DIRECTORIES", 0);
+    public static final PathWalkOption BREADTH_FIRST = new PathWalkOption("BREADTH_FIRST", 1);
+    public static final PathWalkOption FOLLOW_LINKS = new PathWalkOption("FOLLOW_LINKS", 2);
+
+    private static final /* synthetic */ PathWalkOption[] $values() {
+        return new PathWalkOption[]{INCLUDE_DIRECTORIES, BREADTH_FIRST, FOLLOW_LINKS};
+    }
+
+    public static EnumEntries<PathWalkOption> getEntries() {
+        return $ENTRIES;
+    }
+
+    public static PathWalkOption valueOf(String str) {
+        return (PathWalkOption) Enum.valueOf(PathWalkOption.class, str);
+    }
+
+    public static PathWalkOption[] values() {
+        return (PathWalkOption[]) $VALUES.clone();
+    }
+
+    private PathWalkOption(String str, int i) {
+    }
+
+    static {
+        PathWalkOption[] $values = $values();
+        $VALUES = $values;
+        $ENTRIES = EnumEntriesKt.enumEntries($values);
+    }
+}

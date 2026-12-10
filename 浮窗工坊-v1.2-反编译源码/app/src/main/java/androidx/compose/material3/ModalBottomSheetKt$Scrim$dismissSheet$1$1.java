@@ -1,0 +1,40 @@
+package androidx.compose.material3;
+
+import androidx.compose.foundation.gestures.TapGestureDetectorKt;
+import androidx.compose.p000ui.geometry.Offset;
+import androidx.compose.p000ui.input.pointer.PointerInputEventHandler;
+import androidx.compose.p000ui.input.pointer.PointerInputScope;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+
+/* compiled from: ModalBottomSheet.kt */
+@Metadata(m218k = 3, m219mv = {2, 0, 0}, m221xi = 48)
+/* loaded from: classes.dex */
+final class ModalBottomSheetKt$Scrim$dismissSheet$1$1 implements PointerInputEventHandler {
+    final /* synthetic */ Function0<Unit> $onDismissRequest;
+
+    ModalBottomSheetKt$Scrim$dismissSheet$1$1(Function0<Unit> function0) {
+        this.$onDismissRequest = function0;
+    }
+
+    static final Unit invoke$lambda$0(Function0 function0, Offset offset) {
+        function0.invoke();
+        return Unit.INSTANCE;
+    }
+
+    @Override // androidx.compose.p000ui.input.pointer.PointerInputEventHandler
+    public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
+        final Function0<Unit> function0 = this.$onDismissRequest;
+        Object detectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, null, null, null, new Function1() { // from class: androidx.compose.material3.ModalBottomSheetKt$Scrim$dismissSheet$1$1$$ExternalSyntheticLambda0
+            @Override // kotlin.jvm.functions.Function1
+            public final Object invoke(Object obj) {
+                return ModalBottomSheetKt$Scrim$dismissSheet$1$1.invoke$lambda$0(Function0.this, (Offset) obj);
+            }
+        }, continuation, 7, null);
+        return detectTapGestures$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectTapGestures$default : Unit.INSTANCE;
+    }
+}
