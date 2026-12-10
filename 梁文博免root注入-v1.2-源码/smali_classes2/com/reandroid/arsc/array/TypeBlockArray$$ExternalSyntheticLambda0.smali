@@ -1,0 +1,37 @@
+.class public final synthetic Lcom/reandroid/arsc/array/TypeBlockArray$$ExternalSyntheticLambda0;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/util/function/Predicate;
+
+
+# instance fields
+.field public final synthetic f$0:Lcom/reandroid/arsc/value/ResConfig;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/reandroid/arsc/value/ResConfig;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/reandroid/arsc/array/TypeBlockArray$$ExternalSyntheticLambda0;->f$0:Lcom/reandroid/arsc/value/ResConfig;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final test(Ljava/lang/Object;)Z
+    .locals 0
+
+    iget-object p0, p0, Lcom/reandroid/arsc/array/TypeBlockArray$$ExternalSyntheticLambda0;->f$0:Lcom/reandroid/arsc/value/ResConfig;
+
+    check-cast p1, Lcom/reandroid/arsc/chunk/TypeBlock;
+
+    invoke-static {p0, p1}, Lcom/reandroid/arsc/array/TypeBlockArray;->lambda$iterator$1(Lcom/reandroid/arsc/value/ResConfig;Lcom/reandroid/arsc/chunk/TypeBlock;)Z
+
+    move-result p0
+
+    return p0
+.end method

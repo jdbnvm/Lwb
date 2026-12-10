@@ -1,0 +1,261 @@
+.class final Lcom/inject/Bg$Img;
+.super Landroid/graphics/drawable/Drawable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/inject/Bg;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1a
+    name = "Img"
+.end annotation
+
+
+# instance fields
+.field private alpha:I
+
+.field private final bmp:Landroid/graphics/Bitmap;
+
+.field private final dst:Landroid/graphics/RectF;
+
+.field private final matrix:Landroid/graphics/Matrix;
+
+.field private final paint:Landroid/graphics/Paint;
+
+.field private final radius:F
+
+.field private final shader:Landroid/graphics/BitmapShader;
+
+
+# direct methods
+.method constructor <init>(Landroid/graphics/Bitmap;I)V
+    .locals 2
+
+    invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
+
+    new-instance v0, Landroid/graphics/Paint;
+
+    const/4 v1, 0x1
+
+    invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v0, p0, Lcom/inject/Bg$Img;->paint:Landroid/graphics/Paint;
+
+    new-instance v0, Landroid/graphics/Matrix;
+
+    invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
+
+    iput-object v0, p0, Lcom/inject/Bg$Img;->matrix:Landroid/graphics/Matrix;
+
+    new-instance v0, Landroid/graphics/RectF;
+
+    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
+
+    iput-object v0, p0, Lcom/inject/Bg$Img;->dst:Landroid/graphics/RectF;
+
+    const/16 v0, 0xd2
+
+    iput v0, p0, Lcom/inject/Bg$Img;->alpha:I
+
+    iput-object p1, p0, Lcom/inject/Bg$Img;->bmp:Landroid/graphics/Bitmap;
+
+    int-to-float p2, p2
+
+    iput p2, p0, Lcom/inject/Bg$Img;->radius:F
+
+    new-instance p2, Landroid/graphics/BitmapShader;
+
+    sget-object v0, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    sget-object v1, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    invoke-direct {p2, p1, v0, v1}, Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V
+
+    iput-object p2, p0, Lcom/inject/Bg$Img;->shader:Landroid/graphics/BitmapShader;
+
+    iget-object p1, p0, Lcom/inject/Bg$Img;->paint:Landroid/graphics/Paint;
+
+    iget-object p2, p0, Lcom/inject/Bg$Img;->shader:Landroid/graphics/BitmapShader;
+
+    invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    iget-object p1, p0, Lcom/inject/Bg$Img;->paint:Landroid/graphics/Paint;
+
+    iget p2, p0, Lcom/inject/Bg$Img;->alpha:I
+
+    invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setAlpha(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public draw(Landroid/graphics/Canvas;)V
+    .locals 7
+
+    new-instance v0, Landroid/graphics/RectF;
+
+    invoke-virtual {p0}, Lcom/inject/Bg$Img;->getBounds()Landroid/graphics/Rect;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/graphics/RectF;-><init>(Landroid/graphics/Rect;)V
+
+    iget-object v1, p0, Lcom/inject/Bg$Img;->dst:Landroid/graphics/RectF;
+
+    invoke-virtual {v1, v0}, Landroid/graphics/RectF;->set(Landroid/graphics/RectF;)V
+
+    invoke-virtual {v0}, Landroid/graphics/RectF;->width()F
+
+    move-result v1
+
+    iget-object v2, p0, Lcom/inject/Bg$Img;->bmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    div-float/2addr v1, v2
+
+    invoke-virtual {v0}, Landroid/graphics/RectF;->height()F
+
+    move-result v2
+
+    iget-object v3, p0, Lcom/inject/Bg$Img;->bmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    div-float/2addr v2, v3
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    iget-object v2, p0, Lcom/inject/Bg$Img;->matrix:Landroid/graphics/Matrix;
+
+    invoke-virtual {v2, v1, v1}, Landroid/graphics/Matrix;->setScale(FF)V
+
+    iget-object v2, p0, Lcom/inject/Bg$Img;->matrix:Landroid/graphics/Matrix;
+
+    invoke-virtual {v0}, Landroid/graphics/RectF;->width()F
+
+    move-result v3
+
+    iget-object v4, p0, Lcom/inject/Bg$Img;->bmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    mul-float v4, v4, v1
+
+    sub-float/2addr v3, v4
+
+    const/high16 v4, 0x40000000    # 2.0f
+
+    div-float/2addr v3, v4
+
+    invoke-virtual {v0}, Landroid/graphics/RectF;->height()F
+
+    move-result v5
+
+    iget-object v6, p0, Lcom/inject/Bg$Img;->bmp:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v6}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v6
+
+    int-to-float v6, v6
+
+    mul-float v6, v6, v1
+
+    sub-float/2addr v5, v6
+
+    div-float/2addr v5, v4
+
+    invoke-virtual {v2, v3, v5}, Landroid/graphics/Matrix;->postTranslate(FF)Z
+
+    iget-object v1, p0, Lcom/inject/Bg$Img;->shader:Landroid/graphics/BitmapShader;
+
+    iget-object v2, p0, Lcom/inject/Bg$Img;->matrix:Landroid/graphics/Matrix;
+
+    invoke-virtual {v1, v2}, Landroid/graphics/BitmapShader;->setLocalMatrix(Landroid/graphics/Matrix;)V
+
+    new-instance v1, Landroid/graphics/Path;
+
+    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
+
+    iget v2, p0, Lcom/inject/Bg$Img;->radius:F
+
+    iget v3, p0, Lcom/inject/Bg$Img;->radius:F
+
+    sget-object v4, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+
+    invoke-virtual {v1, v0, v2, v3, v4}, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+
+    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+
+    iget-object v1, p0, Lcom/inject/Bg$Img;->paint:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+
+    new-instance v1, Landroid/graphics/Paint;
+
+    const/4 v2, 0x1
+
+    invoke-direct {v1, v2}, Landroid/graphics/Paint;-><init>(I)V
+
+    const/high16 v2, 0x66000000
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
+
+    return-void
+.end method
+
+.method public getOpacity()I
+    .locals 1
+
+    const/4 v0, -0x3
+
+    return v0
+.end method
+
+.method public setAlpha(I)V
+    .locals 1
+
+    iput p1, p0, Lcom/inject/Bg$Img;->alpha:I
+
+    iget-object v0, p0, Lcom/inject/Bg$Img;->paint:Landroid/graphics/Paint;
+
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
+
+    invoke-virtual {p0}, Lcom/inject/Bg$Img;->invalidateSelf()V
+
+    return-void
+.end method
+
+.method public setColorFilter(Landroid/graphics/ColorFilter;)V
+    .locals 1
+
+    iget-object v0, p0, Lcom/inject/Bg$Img;->paint:Landroid/graphics/Paint;
+
+    invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
+
+    return-void
+.end method

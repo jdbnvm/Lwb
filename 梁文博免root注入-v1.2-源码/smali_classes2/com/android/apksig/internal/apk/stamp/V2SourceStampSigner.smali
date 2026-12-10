@@ -1,0 +1,704 @@
+.class public Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;,
+        Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;
+    }
+.end annotation
+
+
+# static fields
+.field public static final V2_SOURCE_STAMP_BLOCK_ID:I = 0x6dff800d
+
+
+# instance fields
+.field private final mSignatureSchemeDigestInfos:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "Ljava/util/Map<",
+            "Lcom/android/apksig/internal/apk/ContentDigestAlgorithm;",
+            "[B>;>;"
+        }
+    .end annotation
+.end field
+
+.field private final mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+.field private final mSourceStampTimestampEnabled:Z
+
+
+# direct methods
+.method private constructor <init>(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "builder"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-static {p1}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;->access$000(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;)Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    invoke-static {p1}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;->access$100(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;)Ljava/util/Map;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSignatureSchemeDigestInfos:Ljava/util/Map;
+
+    invoke-static {p1}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;->access$200(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampTimestampEnabled:Z
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$1;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;-><init>(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;)V
+
+    return-void
+.end method
+
+.method private static encodeStampAttributes(Ljava/util/Map;)[B
+    .locals 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "stampAttributes"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "[B>;)[B"
+        }
+    .end annotation
+
+    invoke-interface {p0}, Ljava/util/Map;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, [B
+
+    array-length v2, v2
+
+    add-int/lit8 v2, v2, 0x8
+
+    add-int/2addr v1, v2
+
+    goto :goto_0
+
+    :cond_0
+    add-int/lit8 v0, v1, 0x4
+
+    invoke-static {v0}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    sget-object v2, Ljava/nio/ByteOrder;->LITTLE_ENDIAN:Ljava/nio/ByteOrder;
+
+    invoke-virtual {v0, v2}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+
+    invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
+
+    invoke-interface {p0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_1
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, [B
+
+    array-length v2, v2
+
+    add-int/lit8 v2, v2, 0x4
+
+    invoke-virtual {v0, v2}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Integer;
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    invoke-virtual {v0, v2}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [B
+
+    invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->put([B)Ljava/nio/ByteBuffer;
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static generateSourceStampBlock(Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;Ljava/util/Map;)Lcom/android/apksig/internal/util/Pair;
+    .locals 1
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0,
+            0x0
+        }
+        names = {
+            "sourceStampSignerConfig",
+            "signatureSchemeDigestInfos"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;",
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "Ljava/util/Map<",
+            "Lcom/android/apksig/internal/apk/ContentDigestAlgorithm;",
+            "[B>;>;)",
+            "Lcom/android/apksig/internal/util/Pair<",
+            "[B",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/SignatureException;,
+            Ljava/security/NoSuchAlgorithmException;,
+            Ljava/security/InvalidKeyException;
+        }
+    .end annotation
+
+    new-instance v0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;
+
+    invoke-direct {v0, p0, p1}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;-><init>(Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;Ljava/util/Map;)V
+
+    invoke-virtual {v0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$Builder;->build()Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->generateSourceStampBlock()Lcom/android/apksig/internal/util/Pair;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private generateStampAttributes(Lcom/android/apksig/SigningCertificateLineage;)Ljava/util/Map;
+    .locals 5
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "lineage"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/android/apksig/SigningCertificateLineage;",
+            ")",
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "[B>;"
+        }
+    .end annotation
+
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    iget-boolean p0, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampTimestampEnabled:Z
+
+    if-eqz p0, :cond_1
+
+    invoke-static {}, Ljava/time/Instant;->now()Ljava/time/Instant;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/time/Instant;->getEpochSecond()J
+
+    move-result-wide v1
+
+    const-wide/16 v3, 0x0
+
+    cmp-long p0, v1, v3
+
+    if-lez p0, :cond_0
+
+    const/16 p0, 0x8
+
+    invoke-static {p0}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+
+    move-result-object p0
+
+    sget-object v3, Ljava/nio/ByteOrder;->LITTLE_ENDIAN:Ljava/nio/ByteOrder;
+
+    invoke-virtual {p0, v3}, Ljava/nio/ByteBuffer;->order(Ljava/nio/ByteOrder;)Ljava/nio/ByteBuffer;
+
+    invoke-virtual {p0, v1, v2}, Ljava/nio/ByteBuffer;->putLong(J)Ljava/nio/ByteBuffer;
+
+    const v1, -0x1bc3a6ba
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p0
+
+    invoke-virtual {v0, v1, p0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    const-string v0, "Received an invalid value from Instant#getTimestamp: "
+
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_1
+    :goto_0
+    if-eqz p1, :cond_2
+
+    const p0, -0x629cfc09
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-virtual {p1}, Lcom/android/apksig/SigningCertificateLineage;->encodeSigningCertificateLineage()[B
+
+    move-result-object p1
+
+    invoke-virtual {v0, p0, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_2
+    return-object v0
+.end method
+
+.method private static getSignedDigestsFor(ILjava/util/Map;Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;Ljava/util/List;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0,
+            0x0,
+            0x0,
+            0x0
+        }
+        names = {
+            "signatureSchemeVersion",
+            "mSignatureSchemeDigestInfos",
+            "mSourceStampSignerConfig",
+            "signatureSchemeDigests"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I",
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "Ljava/util/Map<",
+            "Lcom/android/apksig/internal/apk/ContentDigestAlgorithm;",
+            "[B>;>;",
+            "Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;",
+            "Ljava/util/List<",
+            "Lcom/android/apksig/internal/util/Pair<",
+            "Ljava/lang/Integer;",
+            "[B>;>;)V"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/NoSuchAlgorithmException;,
+            Ljava/security/InvalidKeyException;,
+            Ljava/security/SignatureException;
+        }
+    .end annotation
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-interface {p1, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-interface {p1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/util/Map;
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/android/apksig/internal/apk/ContentDigestAlgorithm;
+
+    invoke-virtual {v2}, Lcom/android/apksig/internal/apk/ContentDigestAlgorithm;->getId()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [B
+
+    invoke-static {v2, v1}, Lcom/android/apksig/internal/util/Pair;->of(Ljava/lang/Object;Ljava/lang/Object;)Lcom/android/apksig/internal/util/Pair;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_1
+    new-instance p1, Lcom/android/apksig/internal/apk/stamp/V1SourceStampSigner$$ExternalSyntheticLambda0;
+
+    invoke-direct {p1}, Lcom/android/apksig/internal/apk/stamp/V1SourceStampSigner$$ExternalSyntheticLambda0;-><init>()V
+
+    invoke-static {p1}, Ljava/util/Comparator;->comparing(Ljava/util/function/Function;)Ljava/util/Comparator;
+
+    move-result-object p1
+
+    invoke-static {v0, p1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+
+    invoke-static {v0}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->encodeAsSequenceOfLengthPrefixedPairsOfIntAndLengthPrefixedBytes(Ljava/util/List;)[B
+
+    move-result-object p1
+
+    invoke-static {p2, p1}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->generateSignaturesOverData(Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;[B)Ljava/util/List;
+
+    move-result-object p1
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-static {p1}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->encodeAsSequenceOfLengthPrefixedPairsOfIntAndLengthPrefixedBytes(Ljava/util/List;)[B
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/android/apksig/internal/util/Pair;->of(Ljava/lang/Object;Ljava/lang/Object;)Lcom/android/apksig/internal/util/Pair;
+
+    move-result-object p0
+
+    invoke-interface {p3, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public generateSourceStampBlock()Lcom/android/apksig/internal/util/Pair;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lcom/android/apksig/internal/util/Pair<",
+            "[B",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/SignatureException;,
+            Ljava/security/NoSuchAlgorithmException;,
+            Ljava/security/InvalidKeyException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    iget-object v0, v0, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;->certificates:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v1, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSignatureSchemeDigestInfos:Ljava/util/Map;
+
+    iget-object v2, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    const/4 v3, 0x3
+
+    invoke-static {v3, v1, v2, v0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->getSignedDigestsFor(ILjava/util/Map;Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;Ljava/util/List;)V
+
+    iget-object v1, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSignatureSchemeDigestInfos:Ljava/util/Map;
+
+    iget-object v2, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    const/4 v3, 0x2
+
+    invoke-static {v3, v1, v2, v0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->getSignedDigestsFor(ILjava/util/Map;Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;Ljava/util/List;)V
+
+    iget-object v1, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSignatureSchemeDigestInfos:Ljava/util/Map;
+
+    iget-object v2, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    const/4 v3, 0x1
+
+    invoke-static {v3, v1, v2, v0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->getSignedDigestsFor(ILjava/util/Map;Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;Ljava/util/List;)V
+
+    new-instance v1, Lcom/android/apksig/internal/apk/stamp/V1SourceStampSigner$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1}, Lcom/android/apksig/internal/apk/stamp/V1SourceStampSigner$$ExternalSyntheticLambda0;-><init>()V
+
+    invoke-static {v1}, Ljava/util/Comparator;->comparing(Ljava/util/function/Function;)Ljava/util/Comparator;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+
+    new-instance v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, v2}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;-><init>(Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$1;)V
+
+    :try_start_0
+    iget-object v2, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    iget-object v2, v2, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;->certificates:Ljava/util/List;
+
+    const/4 v3, 0x0
+
+    invoke-interface {v2, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/security/cert/X509Certificate;
+
+    invoke-virtual {v2}, Ljava/security/cert/X509Certificate;->getEncoded()[B
+
+    move-result-object v2
+
+    iput-object v2, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->stampCertificate:[B
+    :try_end_0
+    .catch Ljava/security/cert/CertificateEncodingException; {:try_start_0 .. :try_end_0} :catch_0
+
+    iput-object v0, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->signedDigests:Ljava/util/List;
+
+    iget-object v0, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    iget-object v0, v0, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;->signingCertificateLineage:Lcom/android/apksig/SigningCertificateLineage;
+
+    invoke-direct {p0, v0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->generateStampAttributes(Lcom/android/apksig/SigningCertificateLineage;)Ljava/util/Map;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->encodeStampAttributes(Ljava/util/Map;)[B
+
+    move-result-object v0
+
+    iput-object v0, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->stampAttributes:[B
+
+    iget-object p0, p0, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner;->mSourceStampSignerConfig:Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;
+
+    iget-object v0, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->stampAttributes:[B
+
+    invoke-static {p0, v0}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->generateSignaturesOverData(Lcom/android/apksig/internal/apk/ApkSigningBlockUtils$SignerConfig;[B)Ljava/util/List;
+
+    move-result-object p0
+
+    iput-object p0, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->signedStampAttributes:Ljava/util/List;
+
+    iget-object p0, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->stampCertificate:[B
+
+    iget-object v0, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->signedDigests:Ljava/util/List;
+
+    invoke-static {v0}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->encodeAsSequenceOfLengthPrefixedPairsOfIntAndLengthPrefixedBytes(Ljava/util/List;)[B
+
+    move-result-object v0
+
+    iget-object v2, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->stampAttributes:[B
+
+    iget-object v1, v1, Lcom/android/apksig/internal/apk/stamp/V2SourceStampSigner$SourceStampBlock;->signedStampAttributes:Ljava/util/List;
+
+    invoke-static {v1}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->encodeAsSequenceOfLengthPrefixedPairsOfIntAndLengthPrefixedBytes(Ljava/util/List;)[B
+
+    move-result-object v1
+
+    filled-new-array {p0, v0, v2, v1}, [[B
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->encodeAsSequenceOfLengthPrefixedElements([[B)[B
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/android/apksig/internal/apk/ApkSigningBlockUtils;->encodeAsLengthPrefixedElement([B)[B
+
+    move-result-object p0
+
+    const v0, 0x6dff800d
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/android/apksig/internal/util/Pair;->of(Ljava/lang/Object;Ljava/lang/Object;)Lcom/android/apksig/internal/util/Pair;
+
+    move-result-object p0
+
+    return-object p0
+
+    :catch_0
+    move-exception p0
+
+    new-instance v0, Ljava/security/SignatureException;
+
+    const-string v1, "Retrieving the encoded form of the stamp certificate failed"
+
+    invoke-direct {v0, v1, p0}, Ljava/security/SignatureException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+
+    :cond_0
+    new-instance p0, Ljava/security/SignatureException;
+
+    const-string v0, "No certificates configured for signer"
+
+    invoke-direct {p0, v0}, Ljava/security/SignatureException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method

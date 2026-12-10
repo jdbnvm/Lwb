@@ -1,0 +1,65 @@
+.class public interface abstract Lorg/jf/dexlib2/iface/reference/CallSiteReference;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lorg/jf/dexlib2/iface/reference/Reference;
+.implements Ljava/lang/Comparable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lorg/jf/dexlib2/iface/reference/Reference;",
+        "Ljava/lang/Comparable<",
+        "Lorg/jf/dexlib2/iface/reference/CallSiteReference;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public bridge synthetic compareTo(Ljava/lang/Object;)I
+    .locals 0
+
+    check-cast p1, Lorg/jf/dexlib2/iface/reference/CallSiteReference;
+
+    invoke-interface {p0, p1}, Lorg/jf/dexlib2/iface/reference/CallSiteReference;->compareTo(Lorg/jf/dexlib2/iface/reference/CallSiteReference;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public abstract compareTo(Lorg/jf/dexlib2/iface/reference/CallSiteReference;)I
+.end method
+
+.method public abstract equals(Ljava/lang/Object;)Z
+.end method
+
+.method public abstract getExtraArguments()Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "+",
+            "Lorg/jf/dexlib2/iface/value/EncodedValue;",
+            ">;"
+        }
+    .end annotation
+.end method
+
+.method public abstract getMethodHandle()Lorg/jf/dexlib2/iface/reference/MethodHandleReference;
+.end method
+
+.method public abstract getMethodName()Ljava/lang/String;
+.end method
+
+.method public abstract getMethodProto()Lorg/jf/dexlib2/iface/reference/MethodProtoReference;
+.end method
+
+.method public abstract getName()Ljava/lang/String;
+.end method
+
+.method public abstract hashCode()I
+.end method

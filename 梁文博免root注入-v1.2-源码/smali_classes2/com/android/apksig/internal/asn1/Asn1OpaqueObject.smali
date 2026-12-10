@@ -1,0 +1,66 @@
+.class public Lcom/android/apksig/internal/asn1/Asn1OpaqueObject;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field private final mEncoded:Ljava/nio/ByteBuffer;
+
+
+# direct methods
+.method public constructor <init>(Ljava/nio/ByteBuffer;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "encoded"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->slice()Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/android/apksig/internal/asn1/Asn1OpaqueObject;->mEncoded:Ljava/nio/ByteBuffer;
+
+    return-void
+.end method
+
+.method public constructor <init>([B)V
+    .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "encoded"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-static {p1}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/android/apksig/internal/asn1/Asn1OpaqueObject;->mEncoded:Ljava/nio/ByteBuffer;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getEncoded()Ljava/nio/ByteBuffer;
+    .locals 0
+
+    iget-object p0, p0, Lcom/android/apksig/internal/asn1/Asn1OpaqueObject;->mEncoded:Ljava/nio/ByteBuffer;
+
+    invoke-virtual {p0}, Ljava/nio/ByteBuffer;->slice()Ljava/nio/ByteBuffer;
+
+    move-result-object p0
+
+    return-object p0
+.end method

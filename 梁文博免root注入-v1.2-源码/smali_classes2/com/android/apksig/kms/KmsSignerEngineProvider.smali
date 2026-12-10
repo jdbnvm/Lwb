@@ -1,0 +1,22 @@
+.class public interface abstract Lcom/android/apksig/kms/KmsSignerEngineProvider;
+.super Ljava/lang/Object;
+
+
+# virtual methods
+.method public abstract getInstance(Lcom/android/apksig/KeyConfig$Kms;Ljava/lang/String;Ljava/security/spec/AlgorithmParameterSpec;)Lcom/android/apksig/SignerEngine;
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0,
+            0x0,
+            0x0
+        }
+        names = {
+            "kmsConfig",
+            "jcaSignatureAlgorithm",
+            "algorithmParameterSpec"
+        }
+    .end annotation
+.end method
+
+.method public abstract getKmsType()Ljava/lang/String;
+.end method

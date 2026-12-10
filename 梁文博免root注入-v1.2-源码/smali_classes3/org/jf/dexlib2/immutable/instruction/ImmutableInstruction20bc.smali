@@ -1,0 +1,128 @@
+.class public Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;
+.super Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction;
+
+# interfaces
+.implements Lorg/jf/dexlib2/iface/instruction/formats/Instruction20bc;
+
+
+# static fields
+.field public static final FORMAT:Lorg/jf/dexlib2/Format;
+
+
+# instance fields
+.field protected final reference:Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+
+.field protected final verificationError:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    sget-object v0, Lorg/jf/dexlib2/Format;->Format20bc:Lorg/jf/dexlib2/Format;
+
+    sput-object v0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->FORMAT:Lorg/jf/dexlib2/Format;
+
+    return-void
+.end method
+
+.method public constructor <init>(Lorg/jf/dexlib2/Opcode;ILorg/jf/dexlib2/iface/reference/Reference;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction;-><init>(Lorg/jf/dexlib2/Opcode;)V
+
+    invoke-static {p2}, Lorg/jf/dexlib2/util/Preconditions;->checkVerificationError(I)I
+
+    move-result p2
+
+    iput p2, p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->verificationError:I
+
+    iget p1, p1, Lorg/jf/dexlib2/Opcode;->referenceType:I
+
+    invoke-static {p1, p3}, Lorg/jf/dexlib2/immutable/reference/ImmutableReferenceFactory;->of(ILorg/jf/dexlib2/iface/reference/Reference;)Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->reference:Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+
+    return-void
+.end method
+
+.method public static of(Lorg/jf/dexlib2/iface/instruction/formats/Instruction20bc;)Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;
+    .locals 3
+
+    instance-of v0, p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;
+
+    if-eqz v0, :cond_0
+
+    check-cast p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;
+
+    return-object p0
+
+    :cond_0
+    new-instance v0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;
+
+    invoke-interface {p0}, Lorg/jf/dexlib2/iface/instruction/formats/Instruction20bc;->getOpcode()Lorg/jf/dexlib2/Opcode;
+
+    move-result-object v1
+
+    invoke-interface {p0}, Lorg/jf/dexlib2/iface/instruction/formats/Instruction20bc;->getVerificationError()I
+
+    move-result v2
+
+    invoke-interface {p0}, Lorg/jf/dexlib2/iface/instruction/formats/Instruction20bc;->getReference()Lorg/jf/dexlib2/iface/reference/Reference;
+
+    move-result-object p0
+
+    invoke-direct {v0, v1, v2, p0}, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;-><init>(Lorg/jf/dexlib2/Opcode;ILorg/jf/dexlib2/iface/reference/Reference;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public getFormat()Lorg/jf/dexlib2/Format;
+    .locals 0
+
+    sget-object p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->FORMAT:Lorg/jf/dexlib2/Format;
+
+    return-object p0
+.end method
+
+.method public bridge synthetic getReference()Lorg/jf/dexlib2/iface/reference/Reference;
+    .locals 0
+
+    invoke-virtual {p0}, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->getReference()Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public getReference()Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+    .locals 0
+
+    iget-object p0, p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->reference:Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+
+    return-object p0
+.end method
+
+.method public getReferenceType()I
+    .locals 0
+
+    iget-object p0, p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->reference:Lorg/jf/dexlib2/immutable/reference/ImmutableReference;
+
+    invoke-static {p0}, Lorg/jf/dexlib2/ReferenceType;->getReferenceType(Lorg/jf/dexlib2/iface/reference/Reference;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public getVerificationError()I
+    .locals 0
+
+    iget p0, p0, Lorg/jf/dexlib2/immutable/instruction/ImmutableInstruction20bc;->verificationError:I
+
+    return p0
+.end method

@@ -1,0 +1,94 @@
+.class Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lorg/jf/dexlib2/iface/MultiDexContainer$DexEntry;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;->getEntry(Ljava/lang/String;)Lorg/jf/dexlib2/iface/MultiDexContainer$DexEntry;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lorg/jf/dexlib2/iface/MultiDexContainer$DexEntry<",
+        "Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;
+
+.field final synthetic val$entryName:Ljava/lang/String;
+
+
+# direct methods
+.method constructor <init>(Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;->this$0:Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;
+
+    iput-object p2, p0, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;->val$entryName:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getContainer()Lorg/jf/dexlib2/iface/MultiDexContainer;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lorg/jf/dexlib2/iface/MultiDexContainer<",
+            "+",
+            "Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;",
+            ">;"
+        }
+    .end annotation
+
+    iget-object p0, p0, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;->this$0:Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;
+
+    return-object p0
+.end method
+
+.method public getDexFile()Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;
+    .locals 0
+
+    iget-object p0, p0, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;->this$0:Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;
+
+    invoke-static {p0}, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;->access$200(Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer;)Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public bridge synthetic getDexFile()Lorg/jf/dexlib2/iface/DexFile;
+    .locals 0
+
+    invoke-virtual {p0}, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;->getDexFile()Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public getEntryName()Ljava/lang/String;
+    .locals 0
+
+    iget-object p0, p0, Lorg/jf/dexlib2/DexFileFactory$SingletonMultiDexContainer$1;->val$entryName:Ljava/lang/String;
+
+    return-object p0
+.end method

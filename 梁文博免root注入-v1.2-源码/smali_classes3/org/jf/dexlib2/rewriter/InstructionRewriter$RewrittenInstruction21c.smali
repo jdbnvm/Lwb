@@ -1,0 +1,57 @@
+.class public Lorg/jf/dexlib2/rewriter/InstructionRewriter$RewrittenInstruction21c;
+.super Lorg/jf/dexlib2/rewriter/InstructionRewriter$BaseRewrittenReferenceInstruction;
+
+# interfaces
+.implements Lorg/jf/dexlib2/iface/instruction/formats/Instruction21c;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/jf/dexlib2/rewriter/InstructionRewriter;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x4
+    name = "RewrittenInstruction21c"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lorg/jf/dexlib2/rewriter/InstructionRewriter$BaseRewrittenReferenceInstruction<",
+        "Lorg/jf/dexlib2/iface/instruction/formats/Instruction21c;",
+        ">;",
+        "Lorg/jf/dexlib2/iface/instruction/formats/Instruction21c;"
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lorg/jf/dexlib2/rewriter/InstructionRewriter;
+
+
+# direct methods
+.method public constructor <init>(Lorg/jf/dexlib2/rewriter/InstructionRewriter;Lorg/jf/dexlib2/iface/instruction/formats/Instruction21c;)V
+    .locals 0
+
+    iput-object p1, p0, Lorg/jf/dexlib2/rewriter/InstructionRewriter$RewrittenInstruction21c;->this$0:Lorg/jf/dexlib2/rewriter/InstructionRewriter;
+
+    invoke-direct {p0, p1, p2}, Lorg/jf/dexlib2/rewriter/InstructionRewriter$BaseRewrittenReferenceInstruction;-><init>(Lorg/jf/dexlib2/rewriter/InstructionRewriter;Lorg/jf/dexlib2/iface/instruction/ReferenceInstruction;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getRegisterA()I
+    .locals 0
+
+    iget-object p0, p0, Lorg/jf/dexlib2/rewriter/InstructionRewriter$RewrittenInstruction21c;->instruction:Lorg/jf/dexlib2/iface/instruction/ReferenceInstruction;
+
+    check-cast p0, Lorg/jf/dexlib2/iface/instruction/formats/Instruction21c;
+
+    invoke-interface {p0}, Lorg/jf/dexlib2/iface/instruction/formats/Instruction21c;->getRegisterA()I
+
+    move-result p0
+
+    return p0
+.end method

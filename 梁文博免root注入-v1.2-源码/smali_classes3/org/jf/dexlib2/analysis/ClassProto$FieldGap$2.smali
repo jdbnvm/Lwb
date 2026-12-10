@@ -1,0 +1,66 @@
+.class Lorg/jf/dexlib2/analysis/ClassProto$FieldGap$2;
+.super Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;->newFieldGap(III)Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# direct methods
+.method constructor <init>(II)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, p1, p2, v0}, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;-><init>(IILorg/jf/dexlib2/analysis/ClassProto$1;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic compareTo(Ljava/lang/Object;)I
+    .locals 0
+
+    check-cast p1, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;
+
+    invoke-virtual {p0, p1}, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap$2;->compareTo(Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public compareTo(Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;)I
+    .locals 2
+
+    iget v0, p0, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap$2;->size:I
+
+    iget v1, p1, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;->size:I
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->compare(II)I
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return v0
+
+    :cond_0
+    iget p1, p1, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap;->offset:I
+
+    iget p0, p0, Lorg/jf/dexlib2/analysis/ClassProto$FieldGap$2;->offset:I
+
+    invoke-static {p1, p0}, Ljava/lang/Integer;->compare(II)I
+
+    move-result p0
+
+    return p0
+.end method

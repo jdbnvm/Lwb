@@ -1,0 +1,29 @@
+.class public final synthetic Lcom/reandroid/arsc/item/OffsetItem$Helper$$ExternalSyntheticLambda0;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lcom/reandroid/arsc/base/Creator;
+
+
+# direct methods
+.method public synthetic constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final newInstance()Lcom/reandroid/arsc/base/Block;
+    .locals 0
+
+    new-instance p0, Lcom/reandroid/arsc/item/OffsetItem$Sparse;
+
+    invoke-direct {p0}, Lcom/reandroid/arsc/item/OffsetItem$Sparse;-><init>()V
+
+    check-cast p0, Lcom/reandroid/arsc/item/OffsetItem;
+
+    return-object p0
+.end method

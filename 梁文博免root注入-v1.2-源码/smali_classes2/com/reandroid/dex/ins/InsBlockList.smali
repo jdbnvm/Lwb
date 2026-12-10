@@ -1,0 +1,1225 @@
+.class public Lcom/reandroid/dex/ins/InsBlockList;
+.super Lcom/reandroid/arsc/container/BlockList;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/reandroid/arsc/container/BlockList<",
+        "Lcom/reandroid/dex/ins/Ins;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field private final blockAlign:Lcom/reandroid/arsc/item/AlignItem;
+
+.field private final codeUnitsReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+.field private final externalLabels:Ljava/lang/Iterable;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/Iterable<",
+            "+",
+            "Lcom/reandroid/dex/program/InstructionLabel;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private mLinked:Z
+
+.field private mLocked:Z
+
+.field private mLockedBy:Ljava/lang/Object;
+
+.field private mNullInstruction:Lcom/reandroid/dex/ins/NullInstruction;
+
+.field private mSecondUpdateRequired:Z
+
+.field private final outSizReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+
+# direct methods
+.method public constructor <init>(Lcom/reandroid/arsc/item/AlignItem;Lcom/reandroid/arsc/item/IntegerReference;Lcom/reandroid/arsc/item/IntegerReference;Ljava/lang/Iterable;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/reandroid/arsc/item/AlignItem;",
+            "Lcom/reandroid/arsc/item/IntegerReference;",
+            "Lcom/reandroid/arsc/item/IntegerReference;",
+            "Ljava/lang/Iterable<",
+            "+",
+            "Lcom/reandroid/dex/program/InstructionLabel;",
+            ">;)V"
+        }
+    .end annotation
+
+    invoke-direct {p0}, Lcom/reandroid/arsc/container/BlockList;-><init>()V
+
+    iput-object p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->blockAlign:Lcom/reandroid/arsc/item/AlignItem;
+
+    iput-object p2, p0, Lcom/reandroid/dex/ins/InsBlockList;->codeUnitsReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    iput-object p3, p0, Lcom/reandroid/dex/ins/InsBlockList;->outSizReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    iput-object p4, p0, Lcom/reandroid/dex/ins/InsBlockList;->externalLabels:Ljava/lang/Iterable;
+
+    return-void
+.end method
+
+.method private buildAddressMap()[Lcom/reandroid/dex/ins/Ins;
+    .locals 5
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateCodeUnits()V
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->getCodeUnits()I
+
+    move-result v1
+
+    new-array v1, v1, [Lcom/reandroid/dex/ins/Ins;
+
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_0
+    if-ge v2, v0, :cond_0
+
+    invoke-virtual {p0, v2}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/reandroid/dex/ins/Ins;
+
+    aput-object v4, v1, v3
+
+    invoke-virtual {v4}, Lcom/reandroid/dex/ins/Ins;->getCodeUnits()I
+
+    move-result v4
+
+    add-int/2addr v3, v4
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    return-object v1
+.end method
+
+.method private getCurrentMethodForDebug()Ljava/lang/String;
+    .locals 1
+
+    const-class v0, Lcom/reandroid/dex/data/InstructionList;
+
+    invoke-virtual {p0, v0}, Lcom/reandroid/dex/ins/InsBlockList;->getParentInstance(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/dex/data/InstructionList;
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/data/InstructionList;->getCodeItem()Lcom/reandroid/dex/data/CodeItem;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/data/CodeItem;->getMethodDef()Lcom/reandroid/dex/data/MethodDef;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/data/MethodDef;->getKey()Lcom/reandroid/dex/key/MethodKey;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/key/MethodKey;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method private linkExtraLines()V
+    .locals 6
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->externalLabels:Ljava/lang/Iterable;
+
+    invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->buildAddressMap()[Lcom/reandroid/dex/ins/Ins;
+
+    move-result-object v1
+
+    array-length v2, v1
+
+    :cond_0
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_4
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/reandroid/dex/program/InstructionLabel;
+
+    invoke-interface {v3}, Lcom/reandroid/dex/program/InstructionLabel;->isRemoved()Z
+
+    move-result v4
+
+    if-nez v4, :cond_0
+
+    invoke-interface {v3}, Lcom/reandroid/dex/program/InstructionLabel;->getTargetInstruction()Lcom/reandroid/dex/program/Instruction;
+
+    move-result-object v4
+
+    if-nez v4, :cond_0
+
+    invoke-interface {v3}, Lcom/reandroid/dex/program/InstructionLabel;->getTargetAddress()I
+
+    move-result v4
+
+    instance-of v5, v3, Lcom/reandroid/dex/debug/DebugElementBlock;
+
+    if-eqz v5, :cond_1
+
+    if-ltz v4, :cond_0
+
+    if-ge v4, v2, :cond_0
+
+    aget-object v5, v1, v4
+
+    if-eqz v5, :cond_0
+
+    :cond_1
+    if-ne v4, v2, :cond_2
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->getOrCreateNullInstruction()Lcom/reandroid/dex/ins/NullInstruction;
+
+    move-result-object v5
+
+    goto :goto_1
+
+    :cond_2
+    aget-object v5, v1, v4
+
+    :goto_1
+    if-eqz v5, :cond_3
+
+    invoke-interface {v3, v5}, Lcom/reandroid/dex/program/InstructionLabel;->setTargetInstruction(Lcom/reandroid/dex/program/Instruction;)V
+
+    goto :goto_0
+
+    :cond_3
+    new-instance p0, Ljava/lang/NullPointerException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Invalid address "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ": "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_4
+    return-void
+.end method
+
+.method private linkTargetIns()V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v1
+
+    :goto_0
+    if-ge v0, v1, :cond_0
+
+    invoke-virtual {p0, v0}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/reandroid/dex/ins/Ins;
+
+    invoke-virtual {v2}, Lcom/reandroid/dex/ins/Ins;->linkTargetInstruction()V
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method private unlinkTargets()V
+    .locals 4
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    if-ge v2, v0, :cond_0
+
+    invoke-virtual {p0, v2}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/reandroid/dex/ins/Ins;
+
+    invoke-virtual {v3}, Lcom/reandroid/dex/ins/Ins;->detachTargetInstructions()V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->removeNullInstruction()V
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->externalLabels:Ljava/lang/Iterable;
+
+    invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_1
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/reandroid/dex/program/InstructionLabel;
+
+    const/4 v3, 0x0
+
+    invoke-interface {v2, v3}, Lcom/reandroid/dex/program/InstructionLabel;->setTargetInstruction(Lcom/reandroid/dex/program/Instruction;)V
+
+    goto :goto_1
+
+    :cond_1
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    return-void
+.end method
+
+.method private update()V
+    .locals 2
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateInsTarget()V
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateExtraLines()V
+
+    iget-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    if-eqz v1, :cond_0
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateInsTarget()V
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateExtraLines()V
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    :cond_0
+    return-void
+.end method
+
+.method private updateExtraLines()V
+    .locals 1
+
+    iget-object p0, p0, Lcom/reandroid/dex/ins/InsBlockList;->externalLabels:Ljava/lang/Iterable;
+
+    invoke-interface {p0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/reandroid/dex/program/InstructionLabel;
+
+    invoke-interface {v0}, Lcom/reandroid/dex/program/InstructionLabel;->updateTarget()V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method private updateInsTarget()V
+    .locals 3
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, v0, :cond_0
+
+    invoke-virtual {p0, v1}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/reandroid/dex/ins/Ins;
+
+    invoke-virtual {v2}, Lcom/reandroid/dex/ins/Ins;->updateTargetAddress()V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public addressOf(Lcom/reandroid/dex/ins/Ins;)I
+    .locals 4
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    if-ge v1, v0, :cond_0
+
+    invoke-virtual {p0, v1}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/reandroid/dex/ins/Ins;
+
+    if-eq v3, p1, :cond_1
+
+    invoke-virtual {v3}, Lcom/reandroid/dex/ins/Ins;->getCodeUnits()I
+
+    move-result v3
+
+    add-int/2addr v2, v3
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->getNullInstruction()Lcom/reandroid/dex/ins/NullInstruction;
+
+    move-result-object p0
+
+    if-ne p1, p0, :cond_2
+
+    :cond_1
+    return v2
+
+    :cond_2
+    const/4 p0, -0x1
+
+    return p0
+.end method
+
+.method public getAtAddress(I)Lcom/reandroid/dex/ins/Ins;
+    .locals 4
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    if-ge v1, v0, :cond_1
+
+    invoke-virtual {p0, v1}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/reandroid/dex/ins/Ins;
+
+    if-ne v2, p1, :cond_0
+
+    return-object v3
+
+    :cond_0
+    invoke-virtual {v3}, Lcom/reandroid/dex/ins/Ins;->getCodeUnits()I
+
+    move-result v3
+
+    add-int/2addr v2, v3
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    if-ne p1, v2, :cond_2
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->getOrCreateNullInstruction()Lcom/reandroid/dex/ins/NullInstruction;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_2
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public getCodeUnits()I
+    .locals 0
+
+    iget-object p0, p0, Lcom/reandroid/dex/ins/InsBlockList;->codeUnitsReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    invoke-interface {p0}, Lcom/reandroid/arsc/item/IntegerReference;->get()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public getLabels()Ljava/util/Iterator;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Iterator<",
+            "Lcom/reandroid/dex/program/InstructionLabel;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Lcom/reandroid/dex/ins/InsBlockList$1;
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    invoke-direct {v0, p0, v1}, Lcom/reandroid/dex/ins/InsBlockList$1;-><init>(Lcom/reandroid/dex/ins/InsBlockList;Ljava/util/Iterator;)V
+
+    return-object v0
+.end method
+
+.method public getNext(Lcom/reandroid/dex/ins/Ins;)Lcom/reandroid/dex/ins/Ins;
+    .locals 0
+
+    invoke-virtual {p0, p1}, Lcom/reandroid/dex/ins/InsBlockList;->indexOf(Lcom/reandroid/arsc/base/Block;)I
+
+    move-result p1
+
+    if-ltz p1, :cond_0
+
+    add-int/lit8 p1, p1, 0x1
+
+    invoke-virtual {p0, p1}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/dex/ins/Ins;
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public getNullInstruction()Lcom/reandroid/dex/ins/NullInstruction;
+    .locals 1
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mNullInstruction:Lcom/reandroid/dex/ins/NullInstruction;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p0}, Lcom/reandroid/dex/ins/NullInstruction;->setParent(Lcom/reandroid/arsc/base/Block;)V
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->getCount()I
+
+    move-result p0
+
+    invoke-virtual {v0, p0}, Lcom/reandroid/dex/ins/NullInstruction;->setIndex(I)V
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public getOrCreateNullInstruction()Lcom/reandroid/dex/ins/NullInstruction;
+    .locals 1
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mNullInstruction:Lcom/reandroid/dex/ins/NullInstruction;
+
+    if-nez v0, :cond_0
+
+    new-instance v0, Lcom/reandroid/dex/ins/NullInstruction;
+
+    invoke-direct {v0}, Lcom/reandroid/dex/ins/NullInstruction;-><init>()V
+
+    iput-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mNullInstruction:Lcom/reandroid/dex/ins/NullInstruction;
+
+    :cond_0
+    invoke-virtual {v0, p0}, Lcom/reandroid/dex/ins/NullInstruction;->setParent(Lcom/reandroid/arsc/base/Block;)V
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->getCount()I
+
+    move-result p0
+
+    invoke-virtual {v0, p0}, Lcom/reandroid/dex/ins/NullInstruction;->setIndex(I)V
+
+    return-object v0
+.end method
+
+.method public getOutSize()I
+    .locals 0
+
+    iget-object p0, p0, Lcom/reandroid/dex/ins/InsBlockList;->outSizReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    invoke-interface {p0}, Lcom/reandroid/arsc/item/IntegerReference;->get()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public getPrevious(Lcom/reandroid/dex/ins/Ins;)Lcom/reandroid/dex/ins/Ins;
+    .locals 0
+
+    invoke-virtual {p0, p1}, Lcom/reandroid/dex/ins/InsBlockList;->indexOf(Lcom/reandroid/arsc/base/Block;)I
+
+    move-result p1
+
+    add-int/lit8 p1, p1, -0x1
+
+    invoke-virtual {p0, p1}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/dex/ins/Ins;
+
+    return-object p0
+.end method
+
+.method public isLinked()Z
+    .locals 0
+
+    iget-boolean p0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    return p0
+.end method
+
+.method public isLocked()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    if-nez v0, :cond_0
+
+    iget-object p0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public link(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->isLocked()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    iget-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    if-eqz v0, :cond_2
+
+    if-nez p1, :cond_1
+
+    return-object v1
+
+    :cond_1
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->unlink()V
+
+    :cond_2
+    iput-object p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->linkTargetIns()V
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->linkExtraLines()V
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_3
+
+    move v0, v2
+
+    :cond_3
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    iput-boolean v2, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    return-object p1
+.end method
+
+.method public link()V
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->isLocked()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->linkTargetIns()V
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->linkExtraLines()V
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    :cond_0
+    return-void
+.end method
+
+.method public linkLocked()Ljava/lang/Object;
+    .locals 1
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    invoke-virtual {p0, v0}, Lcom/reandroid/dex/ins/InsBlockList;->link(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public merge(Lcom/reandroid/dex/ins/InsBlockList;)V
+    .locals 5
+
+    if-ne p1, p0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    iput-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->clearChildes()V
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Lcom/reandroid/dex/ins/InsBlockList;->ensureCapacity(I)V
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    if-ge v2, v0, :cond_1
+
+    invoke-virtual {p1, v2}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/reandroid/dex/ins/Ins;
+
+    invoke-virtual {v3}, Lcom/reandroid/dex/ins/Ins;->getOpcode()Lcom/reandroid/dex/ins/Opcode;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Lcom/reandroid/dex/ins/Opcode;->newInstance()Lcom/reandroid/dex/ins/Ins;
+
+    move-result-object v4
+
+    invoke-virtual {p0, v4}, Lcom/reandroid/dex/ins/InsBlockList;->add(Lcom/reandroid/arsc/base/Block;)Z
+
+    invoke-virtual {v4, v3}, Lcom/reandroid/dex/ins/Ins;->merge(Lcom/reandroid/dex/ins/Ins;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateCodeUnits()V
+
+    return-void
+.end method
+
+.method public onEditingInternal(Lcom/reandroid/dex/ins/InsBlockList;)V
+    .locals 0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->isLinked()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/ins/InsBlockList;->isLinked()Z
+
+    move-result p0
+
+    if-nez p0, :cond_0
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/ins/InsBlockList;->linkLocked()Ljava/lang/Object;
+
+    const/4 p0, 0x0
+
+    iput-boolean p0, p1, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    const/4 p0, 0x0
+
+    iput-object p0, p1, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    :cond_0
+    return-void
+.end method
+
+.method public onReadBytes(Lcom/reandroid/arsc/io/BlockReader;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    iput-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->codeUnitsReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    invoke-interface {v0}, Lcom/reandroid/arsc/item/IntegerReference;->get()I
+
+    move-result v0
+
+    invoke-virtual {p1}, Lcom/reandroid/arsc/io/BlockReader;->getPosition()I
+
+    move-result v1
+
+    shl-int/lit8 v2, v0, 0x1
+
+    add-int/2addr v1, v2
+
+    invoke-virtual {p1}, Lcom/reandroid/arsc/io/BlockReader;->getPosition()I
+
+    move-result v2
+
+    add-int/lit8 v0, v0, 0x1
+
+    div-int/lit8 v0, v0, 0x2
+
+    invoke-virtual {p0, v0}, Lcom/reandroid/dex/ins/InsBlockList;->ensureCapacity(I)V
+
+    :goto_0
+    invoke-virtual {p1}, Lcom/reandroid/arsc/io/BlockReader;->getPosition()I
+
+    move-result v0
+
+    if-ge v0, v1, :cond_0
+
+    invoke-static {p1}, Lcom/reandroid/dex/ins/Opcode;->read(Lcom/reandroid/arsc/io/BlockReader;)Lcom/reandroid/dex/ins/Opcode;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/reandroid/dex/ins/Opcode;->newInstance()Lcom/reandroid/dex/ins/Ins;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/reandroid/dex/ins/InsBlockList;->add(Lcom/reandroid/arsc/base/Block;)Z
+
+    invoke-virtual {v0, p1}, Lcom/reandroid/dex/ins/Ins;->readBytes(Lcom/reandroid/arsc/io/BlockReader;)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->trimToSize()V
+
+    invoke-virtual {p1}, Lcom/reandroid/arsc/io/BlockReader;->getPosition()I
+
+    move-result v0
+
+    if-eq v1, v0, :cond_1
+
+    invoke-virtual {p1, v1}, Lcom/reandroid/arsc/io/BlockReader;->seek(I)V
+
+    :cond_1
+    invoke-virtual {p1}, Lcom/reandroid/arsc/io/BlockReader;->getPosition()I
+
+    move-result v0
+
+    sub-int/2addr v0, v2
+
+    iget-object v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->blockAlign:Lcom/reandroid/arsc/item/AlignItem;
+
+    invoke-virtual {v1, v0}, Lcom/reandroid/arsc/item/AlignItem;->align(I)I
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->blockAlign:Lcom/reandroid/arsc/item/AlignItem;
+
+    invoke-virtual {v0}, Lcom/reandroid/arsc/item/AlignItem;->size()I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Lcom/reandroid/arsc/io/BlockReader;->offset(I)V
+
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    iput-boolean p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method protected onRefreshed()V
+    .locals 1
+
+    invoke-super {p0}, Lcom/reandroid/arsc/container/BlockList;->onRefreshed()V
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateCodeUnits()V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->unlink()V
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public removeNullInstruction()V
+    .locals 2
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mNullInstruction:Lcom/reandroid/dex/ins/NullInstruction;
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x0
+
+    iput-object v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mNullInstruction:Lcom/reandroid/dex/ins/NullInstruction;
+
+    invoke-virtual {v0, v1}, Lcom/reandroid/dex/ins/NullInstruction;->setParent(Lcom/reandroid/arsc/base/Block;)V
+
+    const/4 p0, -0x1
+
+    invoke-virtual {v0, p0}, Lcom/reandroid/dex/ins/NullInstruction;->setIndex(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public unlink()V
+    .locals 2
+
+    iget-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->isLocked()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->update()V
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->unlinkTargets()V
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->updateCodeUnits()V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    return-void
+
+    :cond_0
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    return-void
+.end method
+
+.method public unlink(Ljava/lang/Object;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, p1, v0}, Lcom/reandroid/dex/ins/InsBlockList;->unlink(Ljava/lang/Object;Z)V
+
+    return-void
+.end method
+
+.method public unlink(Ljava/lang/Object;Z)V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    if-eqz p2, :cond_0
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    :cond_0
+    iget-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    if-nez v1, :cond_5
+
+    if-eqz p1, :cond_5
+
+    iget-object v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    if-ne p1, v1, :cond_5
+
+    iput-boolean v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    iget-boolean p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLinked:Z
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    if-nez p1, :cond_2
+
+    if-nez p2, :cond_1
+
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    iput-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    return-void
+
+    :cond_1
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->linkTargetIns()V
+
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->linkExtraLines()V
+
+    :cond_2
+    if-nez p2, :cond_3
+
+    iget-boolean p1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mSecondUpdateRequired:Z
+
+    if-eqz p1, :cond_4
+
+    :cond_3
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->update()V
+
+    :cond_4
+    invoke-direct {p0}, Lcom/reandroid/dex/ins/InsBlockList;->unlinkTargets()V
+
+    iput-boolean v1, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLocked:Z
+
+    iput-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->mLockedBy:Ljava/lang/Object;
+
+    :cond_5
+    return-void
+.end method
+
+.method public unlinkLocked(Ljava/lang/Object;)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, p1, v0}, Lcom/reandroid/dex/ins/InsBlockList;->unlink(Ljava/lang/Object;Z)V
+
+    return-void
+.end method
+
+.method public updateCodeUnits()V
+    .locals 6
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/ins/InsBlockList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    move v3, v2
+
+    :goto_0
+    if-ge v1, v0, :cond_0
+
+    invoke-virtual {p0, v1}, Lcom/reandroid/dex/ins/InsBlockList;->get(I)Lcom/reandroid/arsc/base/Block;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/reandroid/dex/ins/Ins;
+
+    invoke-virtual {v4}, Lcom/reandroid/dex/ins/Ins;->getCodeUnits()I
+
+    move-result v5
+
+    add-int/2addr v2, v5
+
+    invoke-virtual {v4}, Lcom/reandroid/dex/ins/Ins;->getOutSize()I
+
+    move-result v4
+
+    invoke-static {v4, v3}, Lcom/reandroid/utils/NumbersUtil;->max(II)I
+
+    move-result v3
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->codeUnitsReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    invoke-interface {v0, v2}, Lcom/reandroid/arsc/item/IntegerReference;->set(I)V
+
+    iget-object v0, p0, Lcom/reandroid/dex/ins/InsBlockList;->outSizReference:Lcom/reandroid/arsc/item/IntegerReference;
+
+    invoke-interface {v0, v3}, Lcom/reandroid/arsc/item/IntegerReference;->set(I)V
+
+    iget-object p0, p0, Lcom/reandroid/dex/ins/InsBlockList;->blockAlign:Lcom/reandroid/arsc/item/AlignItem;
+
+    shl-int/lit8 v2, v2, 0x1
+
+    invoke-virtual {p0, v2}, Lcom/reandroid/arsc/item/AlignItem;->align(I)I
+
+    return-void
+.end method

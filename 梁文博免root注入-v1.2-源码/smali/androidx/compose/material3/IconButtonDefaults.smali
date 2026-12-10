@@ -1,0 +1,5063 @@
+.class public final Landroidx/compose/material3/IconButtonDefaults;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/SourceDebugExtension;
+    value = "SMAP\nIconButtonDefaults.kt\nKotlin\n*S Kotlin\n*F\n+ 1 IconButtonDefaults.kt\nandroidx/compose/material3/IconButtonDefaults\n+ 2 CompositionLocal.kt\nandroidx/compose/runtime/CompositionLocal\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 Composer.kt\nandroidx/compose/runtime/ComposerKt\n+ 5 Dp.kt\nandroidx/compose/ui/unit/Dp\n+ 6 Dp.kt\nandroidx/compose/ui/unit/DpKt\n*L\n1#1,916:1\n75#2:917\n75#2:918\n75#2:919\n75#2:921\n75#2:922\n75#2:923\n75#2:924\n75#2:925\n75#2:926\n75#2:927\n75#2:928\n75#2:929\n75#2:930\n1#3:920\n1282#4,6:931\n1282#4,6:937\n49#5:943\n49#5:944\n49#5:945\n49#5:947\n113#6:946\n*S KotlinDebug\n*F\n+ 1 IconButtonDefaults.kt\nandroidx/compose/material3/IconButtonDefaults\n*L\n44#1:917\n74#1:918\n80#1:919\n166#1:921\n197#1:922\n205#1:923\n515#1:924\n543#1:925\n549#1:926\n638#1:927\n669#1:928\n677#1:929\n820#1:930\n827#1:931,6\n845#1:937,6\n871#1:943\n874#1:944\n877#1:945\n881#1:947\n878#1:946\n*E\n"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0006\n\u0002\u0018\u0002\n\u0002\u0008\u0008\n\u0002\u0018\u0002\n\u0002\u0008/\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0008\u0007\n\u0002\u0018\u0002\n\u0002\u0008\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0004\u0008\u00c7\u0002\u0018\u00002\u00020\u0001:\u0001_B\t\u0008\u0002\u00a2\u0006\u0004\u0008\u0002\u0010\u0003J\r\u0010\u0004\u001a\u00020\u0005H\u0007\u00a2\u0006\u0002\u0010\u0006J7\u0010\u0004\u001a\u00020\u00052\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008\u000c\u0010\rJ\u001b\u0010\u000e\u001a\u00020\u0005*\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0008H\u0000\u00a2\u0006\u0004\u0008\u0011\u0010\u0012J\r\u0010\u0013\u001a\u00020\u0005H\u0007\u00a2\u0006\u0002\u0010\u0006J7\u0010\u0013\u001a\u00020\u00052\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008\u0014\u0010\rJ\u0011\u0010\u0015\u001a\u00020\u0005*\u00020\u000fH\u0000\u00a2\u0006\u0002\u0008\u0016J\r\u0010\u0017\u001a\u00020\u0018H\u0007\u00a2\u0006\u0002\u0010\u0019JK\u0010\u0017\u001a\u00020\u00182\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001a\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008\u001c\u0010\u001dJ\u001b\u0010\u001e\u001a\u00020\u0018*\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0008H\u0000\u00a2\u0006\u0004\u0008\u001f\u0010 J\r\u0010!\u001a\u00020\u0018H\u0007\u00a2\u0006\u0002\u0010\u0019JK\u0010!\u001a\u00020\u00182\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001a\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008\"\u0010\u001dJ\u0011\u0010#\u001a\u00020\u0018*\u00020\u000fH\u0000\u00a2\u0006\u0002\u0008$J\r\u0010%\u001a\u00020\u0005H\u0007\u00a2\u0006\u0002\u0010\u0006J7\u0010%\u001a\u00020\u00052\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008&\u0010\rJ\r\u0010*\u001a\u00020\u0018H\u0007\u00a2\u0006\u0002\u0010\u0019JK\u0010*\u001a\u00020\u00182\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001a\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008+\u0010\u001dJ\r\u0010/\u001a\u00020\u0005H\u0007\u00a2\u0006\u0002\u0010\u0006J7\u0010/\u001a\u00020\u00052\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u00080\u0010\rJ\r\u00103\u001a\u00020\u0018H\u0007\u00a2\u0006\u0002\u0010\u0019JK\u00103\u001a\u00020\u00182\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001a\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u00084\u0010\u001dJ\r\u00107\u001a\u00020\u0005H\u0007\u00a2\u0006\u0002\u0010\u0006J7\u00107\u001a\u00020\u00052\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u00088\u0010\rJ\u001b\u00109\u001a\u00020\u0005*\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0008H\u0000\u00a2\u0006\u0004\u0008:\u0010\u0012J\r\u0010;\u001a\u00020\u0005H\u0007\u00a2\u0006\u0002\u0010\u0006J7\u0010;\u001a\u00020\u00052\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008<\u0010\rJ\u0011\u0010=\u001a\u00020\u0005*\u00020\u000fH\u0000\u00a2\u0006\u0002\u0008>J\r\u0010?\u001a\u00020\u0018H\u0007\u00a2\u0006\u0002\u0010\u0019JK\u0010?\u001a\u00020\u00182\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001a\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008@\u0010\u001dJ\u001b\u0010A\u001a\u00020\u0018*\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0008H\u0000\u00a2\u0006\u0004\u0008B\u0010 J\r\u0010C\u001a\u00020\u0018H\u0007\u00a2\u0006\u0002\u0010\u0019JK\u0010C\u001a\u00020\u00182\u0008\u0008\u0002\u0010\u0007\u001a\u00020\u00082\u0008\u0008\u0002\u0010\t\u001a\u00020\u00082\u0008\u0008\u0002\u0010\n\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u000b\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001a\u001a\u00020\u00082\u0008\u0008\u0002\u0010\u001b\u001a\u00020\u0008H\u0007\u00a2\u0006\u0004\u0008D\u0010\u001dJ\u0011\u0010E\u001a\u00020\u0018*\u00020\u000fH\u0000\u00a2\u0006\u0002\u0008FJ\u001f\u0010G\u001a\u0004\u0018\u00010H2\u0006\u0010I\u001a\u00020J2\u0006\u0010K\u001a\u00020JH\u0007\u00a2\u0006\u0002\u0010LJ\u001f\u0010M\u001a\u0004\u0018\u00010H2\u0006\u0010I\u001a\u00020J2\u0006\u0010K\u001a\u00020JH\u0007\u00a2\u0006\u0002\u0010LJ\u0015\u0010N\u001a\u00020H2\u0006\u0010I\u001a\u00020JH\u0007\u00a2\u0006\u0002\u0010OJ\u0015\u0010P\u001a\u00020H2\u0006\u0010I\u001a\u00020JH\u0007\u00a2\u0006\u0002\u0010OJ\u0019\u0010Y\u001a\u00020Z2\u0008\u0008\u0002\u0010[\u001a\u00020\\H\u0000\u00a2\u0006\u0004\u0008]\u0010^R\u0018\u0010\'\u001a\u00020\u0005*\u00020\u000f8@X\u0080\u0004\u00a2\u0006\u0006\u001a\u0004\u0008(\u0010)R\u0018\u0010,\u001a\u00020\u0018*\u00020\u000f8@X\u0080\u0004\u00a2\u0006\u0006\u001a\u0004\u0008-\u0010.R\u0018\u00101\u001a\u00020\u0005*\u00020\u000f8@X\u0080\u0004\u00a2\u0006\u0006\u001a\u0004\u00082\u0010)R\u0018\u00105\u001a\u00020\u0018*\u00020\u000f8@X\u0080\u0004\u00a2\u0006\u0006\u001a\u0004\u00086\u0010.R\u0011\u0010Q\u001a\u00020R8G\u00a2\u0006\u0006\u001a\u0004\u0008S\u0010TR\u0011\u0010U\u001a\u00020R8G\u00a2\u0006\u0006\u001a\u0004\u0008V\u0010TR\u0011\u0010W\u001a\u00020R8G\u00a2\u0006\u0006\u001a\u0004\u0008X\u0010T\u00a8\u0006`"
+    }
+    d2 = {
+        "Landroidx/compose/material3/IconButtonDefaults;",
+        "",
+        "<init>",
+        "()V",
+        "iconButtonColors",
+        "Landroidx/compose/material3/IconButtonColors;",
+        "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;",
+        "containerColor",
+        "Landroidx/compose/ui/graphics/Color;",
+        "contentColor",
+        "disabledContainerColor",
+        "disabledContentColor",
+        "iconButtonColors-ro_MJ88",
+        "(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;",
+        "defaultIconButtonColors",
+        "Landroidx/compose/material3/ColorScheme;",
+        "localContentColor",
+        "defaultIconButtonColors-4WTKRHQ$material3",
+        "(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;",
+        "iconButtonVibrantColors",
+        "iconButtonVibrantColors-ro_MJ88",
+        "defaultIconButtonVibrantColors",
+        "defaultIconButtonVibrantColors$material3",
+        "iconToggleButtonColors",
+        "Landroidx/compose/material3/IconToggleButtonColors;",
+        "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;",
+        "checkedContainerColor",
+        "checkedContentColor",
+        "iconToggleButtonColors-5tl4gsc",
+        "(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;",
+        "defaultIconToggleButtonColors",
+        "defaultIconToggleButtonColors-4WTKRHQ$material3",
+        "(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;",
+        "iconToggleButtonVibrantColors",
+        "iconToggleButtonVibrantColors-5tl4gsc",
+        "defaultIconToggleButtonVibrantColors",
+        "defaultIconToggleButtonVibrantColors$material3",
+        "filledIconButtonColors",
+        "filledIconButtonColors-ro_MJ88",
+        "defaultFilledIconButtonColors",
+        "getDefaultFilledIconButtonColors$material3",
+        "(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;",
+        "filledIconToggleButtonColors",
+        "filledIconToggleButtonColors-5tl4gsc",
+        "defaultFilledIconToggleButtonColors",
+        "getDefaultFilledIconToggleButtonColors$material3",
+        "(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;",
+        "filledTonalIconButtonColors",
+        "filledTonalIconButtonColors-ro_MJ88",
+        "defaultFilledTonalIconButtonColors",
+        "getDefaultFilledTonalIconButtonColors$material3",
+        "filledTonalIconToggleButtonColors",
+        "filledTonalIconToggleButtonColors-5tl4gsc",
+        "defaultFilledTonalIconToggleButtonColors",
+        "getDefaultFilledTonalIconToggleButtonColors$material3",
+        "outlinedIconButtonColors",
+        "outlinedIconButtonColors-ro_MJ88",
+        "defaultOutlinedIconButtonColors",
+        "defaultOutlinedIconButtonColors-4WTKRHQ$material3",
+        "outlinedIconButtonVibrantColors",
+        "outlinedIconButtonVibrantColors-ro_MJ88",
+        "defaultOutlinedIconButtonVibrantColors",
+        "defaultOutlinedIconButtonVibrantColors$material3",
+        "outlinedIconToggleButtonColors",
+        "outlinedIconToggleButtonColors-5tl4gsc",
+        "defaultOutlinedIconToggleButtonColors",
+        "defaultOutlinedIconToggleButtonColors-4WTKRHQ$material3",
+        "outlinedIconToggleButtonVibrantColors",
+        "outlinedIconToggleButtonVibrantColors-5tl4gsc",
+        "defaultOutlinedIconToggleButtonVibrantColors",
+        "defaultOutlinedIconToggleButtonVibrantColors$material3",
+        "outlinedIconToggleButtonBorder",
+        "Landroidx/compose/foundation/BorderStroke;",
+        "enabled",
+        "",
+        "checked",
+        "(ZZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;",
+        "outlinedIconToggleButtonVibrantBorder",
+        "outlinedIconButtonBorder",
+        "(ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;",
+        "outlinedIconButtonVibrantBorder",
+        "standardShape",
+        "Landroidx/compose/ui/graphics/Shape;",
+        "getStandardShape",
+        "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;",
+        "filledShape",
+        "getFilledShape",
+        "outlinedShape",
+        "getOutlinedShape",
+        "smallContainerSize",
+        "Landroidx/compose/ui/unit/DpSize;",
+        "widthOption",
+        "Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;",
+        "smallContainerSize-N-wlBFI$material3",
+        "(I)J",
+        "IconButtonWidthOption",
+        "material3"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x0,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# static fields
+.field public static final $stable:I
+
+.field public static final INSTANCE:Landroidx/compose/material3/IconButtonDefaults;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Landroidx/compose/material3/IconButtonDefaults;
+
+    invoke-direct {v0}, Landroidx/compose/material3/IconButtonDefaults;-><init>()V
+
+    sput-object v0, Landroidx/compose/material3/IconButtonDefaults;->INSTANCE:Landroidx/compose/material3/IconButtonDefaults;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static synthetic smallContainerSize-N-wlBFI$material3$default(Landroidx/compose/material3/IconButtonDefaults;IILjava/lang/Object;)J
+    .locals 0
+
+    and-int/lit8 p2, p2, 0x1
+
+    if-eqz p2, :cond_0
+
+    sget-object p1, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->Companion:Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;->getUniform-rc6NtMs()I
+
+    move-result p1
+
+    :cond_0
+    invoke-virtual {p0, p1}, Landroidx/compose/material3/IconButtonDefaults;->smallContainerSize-N-wlBFI$material3(I)J
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+
+# virtual methods
+.method public final defaultIconButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;
+    .locals 16
+
+    invoke-virtual/range {p1 .. p1}, Landroidx/compose/material3/ColorScheme;->getDefaultIconButtonColorsCached$material3()Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    new-instance v1, Landroidx/compose/material3/IconButtonColors;
+
+    sget-object v0, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v0}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v2
+
+    sget-object v0, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v0}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v6
+
+    sget-object v0, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v0}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v10
+
+    const/16 v14, 0xe
+
+    const/4 v15, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    move-wide/from16 v8, p2
+
+    invoke-static/range {v8 .. v15}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v4
+
+    const/4 v10, 0x0
+
+    move-wide v8, v4
+
+    move-wide/from16 v4, p2
+
+    invoke-direct/range {v1 .. v10}, Landroidx/compose/material3/IconButtonColors;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v1}, Landroidx/compose/material3/ColorScheme;->setDefaultIconButtonColorsCached$material3(Landroidx/compose/material3/IconButtonColors;)V
+
+    return-object v1
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public final defaultIconButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultIconButtonVibrantColorsCached$material3()Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconButtonColors;
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    const/4 v11, 0x0
+
+    invoke-direct/range {v2 .. v11}, Landroidx/compose/material3/IconButtonColors;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultIconButtonVibrantColorsCached$material3(Landroidx/compose/material3/IconButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final defaultIconToggleButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultIconToggleButtonColorsCached$material3()Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconToggleButtonColors;
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    move-wide/from16 v9, p2
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v11
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getSelectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v13
+
+    const/4 v15, 0x0
+
+    move-wide v9, v5
+
+    move-wide/from16 v5, p2
+
+    invoke-direct/range {v2 .. v15}, Landroidx/compose/material3/IconToggleButtonColors;-><init>(JJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultIconToggleButtonColorsCached$material3(Landroidx/compose/material3/IconToggleButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final defaultIconToggleButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultIconToggleButtonVibrantColorsCached$material3()Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconToggleButtonColors;
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getUnselectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v11
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getSelectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v13
+
+    const/4 v15, 0x0
+
+    invoke-direct/range {v2 .. v15}, Landroidx/compose/material3/IconToggleButtonColors;-><init>(JJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultIconToggleButtonVibrantColorsCached$material3(Landroidx/compose/material3/IconToggleButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final defaultOutlinedIconButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;
+    .locals 16
+
+    invoke-virtual/range {p1 .. p1}, Landroidx/compose/material3/ColorScheme;->getDefaultOutlinedIconButtonColorsCached$material3()Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    new-instance v1, Landroidx/compose/material3/IconButtonColors;
+
+    sget-object v0, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v0}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v2
+
+    sget-object v0, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v0}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v6
+
+    sget-object v0, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v0}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v10
+
+    const/16 v14, 0xe
+
+    const/4 v15, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    move-wide/from16 v8, p2
+
+    invoke-static/range {v8 .. v15}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v4
+
+    const/4 v10, 0x0
+
+    move-wide v8, v4
+
+    move-wide/from16 v4, p2
+
+    invoke-direct/range {v1 .. v10}, Landroidx/compose/material3/IconButtonColors;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v1}, Landroidx/compose/material3/ColorScheme;->setDefaultOutlinedIconButtonColorsCached$material3(Landroidx/compose/material3/IconButtonColors;)V
+
+    return-object v1
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public final defaultOutlinedIconButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultOutlinedIconButtonVibrantColorsCached$material3()Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconButtonColors;
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    const/4 v11, 0x0
+
+    invoke-direct/range {v2 .. v11}, Landroidx/compose/material3/IconButtonColors;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultOutlinedIconButtonVibrantColorsCached$material3(Landroidx/compose/material3/IconButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final defaultOutlinedIconToggleButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultIconToggleButtonColorsCached$material3()Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconToggleButtonColors;
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    move-wide/from16 v9, p2
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getSelectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v11
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getSelectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    invoke-static {v0, v9, v10}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-4WTKRHQ(Landroidx/compose/material3/ColorScheme;J)J
+
+    move-result-wide v13
+
+    const/4 v15, 0x0
+
+    move-wide v9, v5
+
+    move-wide/from16 v5, p2
+
+    invoke-direct/range {v2 .. v15}, Landroidx/compose/material3/IconToggleButtonColors;-><init>(JJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultOutlinedIconToggleButtonColorsCached$material3(Landroidx/compose/material3/IconToggleButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final defaultOutlinedIconToggleButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultOutlinedIconToggleButtonVibrantColorsCached$material3()Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconToggleButtonColors;
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getUnselectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getTransparent-0d7_KjU()J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getSelectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v11
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getSelectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v13
+
+    const/4 v15, 0x0
+
+    invoke-direct/range {v2 .. v15}, Landroidx/compose/material3/IconToggleButtonColors;-><init>(JJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultOutlinedIconToggleButtonColorsCached$material3(Landroidx/compose/material3/IconToggleButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final filledIconButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;
+    .locals 3
+
+    const-string v0, "C(filledIconButtonColors)300@13760L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, -0x391e9009
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.filledIconButtonColors (IconButtonDefaults.kt:300)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledIconButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final filledIconButtonColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;
+    .locals 13
+
+    move-object/from16 v0, p9
+
+    move/from16 v1, p10
+
+    const-string v2, "C(filledIconButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color)313@14404L31,317@14601L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v3, -0xea1be5b
+
+    invoke-static {v0, v3, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v2, p11, 0x1
+
+    if-eqz v2, :cond_0
+
+    sget-object p1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide p1
+
+    :cond_0
+    move-wide v5, p1
+
+    and-int/lit8 p1, p11, 0x2
+
+    if-eqz p1, :cond_1
+
+    and-int/lit8 p1, v1, 0xe
+
+    invoke-static {v5, v6, v0, p1}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide p1
+
+    move-wide v7, p1
+
+    goto :goto_0
+
+    :cond_1
+    move-wide/from16 v7, p3
+
+    :goto_0
+    and-int/lit8 p1, p11, 0x4
+
+    if-eqz p1, :cond_2
+
+    sget-object p1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide p1
+
+    move-wide v9, p1
+
+    goto :goto_1
+
+    :cond_2
+    move-wide/from16 v9, p5
+
+    :goto_1
+    and-int/lit8 p1, p11, 0x8
+
+    if-eqz p1, :cond_3
+
+    sget-object p1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide p1
+
+    move-wide v11, p1
+
+    goto :goto_2
+
+    :cond_3
+    move-wide/from16 v11, p7
+
+    :goto_2
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4
+
+    const/4 p1, -0x1
+
+    const-string p2, "androidx.compose.material3.IconButtonDefaults.filledIconButtonColors (IconButtonDefaults.kt:317)"
+
+    invoke-static {v3, v1, p1, p2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_4
+    sget-object p1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 p2, 0x6
+
+    invoke-virtual {p1, v0, p2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledIconButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v4
+
+    invoke-virtual/range {v4 .. v12}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo(JJJJ)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_5
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final filledIconToggleButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 3
+
+    const-string v0, "C(filledIconToggleButtonColors)346@16003L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, -0x56bbfd71
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.filledIconToggleButtonColors (IconButtonDefaults.kt:346)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledIconToggleButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final filledIconToggleButtonColors-5tl4gsc(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 16
+
+    move-object/from16 v0, p13
+
+    move/from16 v1, p14
+
+    const-string v2, "C(filledIconToggleButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color,checkedContainerColor:c#ui.graphics.Color,checkedContentColor:c#ui.graphics.Color)368@17217L38,370@17311L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v3, 0x57d0aa93
+
+    invoke-static {v0, v3, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v2, p15, 0x1
+
+    if-eqz v2, :cond_0
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v4
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v4, p1
+
+    :goto_0
+    and-int/lit8 v2, p15, 0x2
+
+    if-eqz v2, :cond_1
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v6
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v6, p3
+
+    :goto_1
+    and-int/lit8 v2, p15, 0x4
+
+    if-eqz v2, :cond_2
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v8
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v8, p5
+
+    :goto_2
+    and-int/lit8 v2, p15, 0x8
+
+    if-eqz v2, :cond_3
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v10
+
+    goto :goto_3
+
+    :cond_3
+    move-wide/from16 v10, p7
+
+    :goto_3
+    and-int/lit8 v2, p15, 0x10
+
+    if-eqz v2, :cond_4
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v12
+
+    goto :goto_4
+
+    :cond_4
+    move-wide/from16 v12, p9
+
+    :goto_4
+    and-int/lit8 v2, p15, 0x20
+
+    if-eqz v2, :cond_5
+
+    shr-int/lit8 v2, v1, 0xc
+
+    and-int/lit8 v2, v2, 0xe
+
+    invoke-static {v12, v13, v0, v2}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide v14
+
+    goto :goto_5
+
+    :cond_5
+    move-wide/from16 v14, p11
+
+    :goto_5
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_6
+
+    const/4 v2, -0x1
+
+    move-wide/from16 p1, v4
+
+    const-string v4, "androidx.compose.material3.IconButtonDefaults.filledIconToggleButtonColors (IconButtonDefaults.kt:370)"
+
+    invoke-static {v3, v1, v2, v4}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    goto :goto_6
+
+    :cond_6
+    move-wide/from16 p1, v4
+
+    :goto_6
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    move-object/from16 v2, p0
+
+    invoke-virtual {v2, v1}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledIconToggleButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p3, v6
+
+    move-wide/from16 p5, v8
+
+    move-wide/from16 p7, v10
+
+    move-wide/from16 p9, v12
+
+    move-wide/from16 p11, v14
+
+    invoke-virtual/range {p0 .. p12}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ(JJJJJJ)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_7
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final filledTonalIconButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;
+    .locals 3
+
+    const-string v0, "C(filledTonalIconButtonColors)407@19290L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, 0x443f5af9
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.filledTonalIconButtonColors (IconButtonDefaults.kt:407)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledTonalIconButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final filledTonalIconButtonColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;
+    .locals 13
+
+    move-object/from16 v0, p9
+
+    move/from16 v1, p10
+
+    const-string v2, "C(filledTonalIconButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color)421@19956L31,425@20153L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v3, 0x218b1463
+
+    invoke-static {v0, v3, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v2, p11, 0x1
+
+    if-eqz v2, :cond_0
+
+    sget-object p1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide p1
+
+    :cond_0
+    move-wide v5, p1
+
+    and-int/lit8 p1, p11, 0x2
+
+    if-eqz p1, :cond_1
+
+    and-int/lit8 p1, v1, 0xe
+
+    invoke-static {v5, v6, v0, p1}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide p1
+
+    move-wide v7, p1
+
+    goto :goto_0
+
+    :cond_1
+    move-wide/from16 v7, p3
+
+    :goto_0
+    and-int/lit8 p1, p11, 0x4
+
+    if-eqz p1, :cond_2
+
+    sget-object p1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide p1
+
+    move-wide v9, p1
+
+    goto :goto_1
+
+    :cond_2
+    move-wide/from16 v9, p5
+
+    :goto_1
+    and-int/lit8 p1, p11, 0x8
+
+    if-eqz p1, :cond_3
+
+    sget-object p1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {p1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide p1
+
+    move-wide v11, p1
+
+    goto :goto_2
+
+    :cond_3
+    move-wide/from16 v11, p7
+
+    :goto_2
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4
+
+    const/4 p1, -0x1
+
+    const-string p2, "androidx.compose.material3.IconButtonDefaults.filledTonalIconButtonColors (IconButtonDefaults.kt:425)"
+
+    invoke-static {v3, v1, p1, p2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_4
+    sget-object p1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 p2, 0x6
+
+    invoke-virtual {p1, v0, p2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledTonalIconButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v4
+
+    invoke-virtual/range {v4 .. v12}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo(JJJJ)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_5
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final filledTonalIconToggleButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 3
+
+    const-string v0, "C(filledTonalIconToggleButtonColors)454@21615L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, 0x271f7a91
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.filledTonalIconToggleButtonColors (IconButtonDefaults.kt:454)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledTonalIconToggleButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final filledTonalIconToggleButtonColors-5tl4gsc(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 16
+
+    move-object/from16 v0, p13
+
+    move/from16 v1, p14
+
+    const-string v2, "C(filledTonalIconToggleButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color,checkedContainerColor:c#ui.graphics.Color,checkedContentColor:c#ui.graphics.Color)470@22481L31,474@22725L38,476@22819L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v3, 0x7f00a351
+
+    invoke-static {v0, v3, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v2, p15, 0x1
+
+    if-eqz v2, :cond_0
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v4
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v4, p1
+
+    :goto_0
+    and-int/lit8 v2, p15, 0x2
+
+    if-eqz v2, :cond_1
+
+    and-int/lit8 v2, v1, 0xe
+
+    invoke-static {v4, v5, v0, v2}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide v6
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v6, p3
+
+    :goto_1
+    and-int/lit8 v2, p15, 0x4
+
+    if-eqz v2, :cond_2
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v8
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v8, p5
+
+    :goto_2
+    and-int/lit8 v2, p15, 0x8
+
+    if-eqz v2, :cond_3
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v10
+
+    goto :goto_3
+
+    :cond_3
+    move-wide/from16 v10, p7
+
+    :goto_3
+    and-int/lit8 v2, p15, 0x10
+
+    if-eqz v2, :cond_4
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v12
+
+    goto :goto_4
+
+    :cond_4
+    move-wide/from16 v12, p9
+
+    :goto_4
+    and-int/lit8 v2, p15, 0x20
+
+    if-eqz v2, :cond_5
+
+    shr-int/lit8 v2, v1, 0xc
+
+    and-int/lit8 v2, v2, 0xe
+
+    invoke-static {v12, v13, v0, v2}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide v14
+
+    goto :goto_5
+
+    :cond_5
+    move-wide/from16 v14, p11
+
+    :goto_5
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_6
+
+    const/4 v2, -0x1
+
+    move-wide/from16 p1, v4
+
+    const-string v4, "androidx.compose.material3.IconButtonDefaults.filledTonalIconToggleButtonColors (IconButtonDefaults.kt:476)"
+
+    invoke-static {v3, v1, v2, v4}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    goto :goto_6
+
+    :cond_6
+    move-wide/from16 p1, v4
+
+    :goto_6
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    move-object/from16 v2, p0
+
+    invoke-virtual {v2, v1}, Landroidx/compose/material3/IconButtonDefaults;->getDefaultFilledTonalIconToggleButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p3, v6
+
+    move-wide/from16 p5, v8
+
+    move-wide/from16 p7, v10
+
+    move-wide/from16 p9, v12
+
+    move-wide/from16 p11, v14
+
+    invoke-virtual/range {p0 .. p12}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ(JJJJJJ)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_7
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final getDefaultFilledIconButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultFilledIconButtonColorsCached$material3()Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconButtonColors;
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledContainerOpacity()F
+
+    move-result v9
+
+    const/16 v13, 0xe
+
+    const/4 v14, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    invoke-static/range {v7 .. v14}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    const/4 v11, 0x0
+
+    invoke-direct/range {v2 .. v11}, Landroidx/compose/material3/IconButtonColors;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultFilledIconButtonColorsCached$material3(Landroidx/compose/material3/IconButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final getDefaultFilledIconToggleButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultFilledIconToggleButtonColorsCached$material3()Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconToggleButtonColors;
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getUnselectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getUnselectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledContainerOpacity()F
+
+    move-result v9
+
+    const/16 v13, 0xe
+
+    const/4 v14, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    invoke-static/range {v7 .. v14}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getSelectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v11
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledIconButtonTokens;->getSelectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v13
+
+    const/4 v15, 0x0
+
+    invoke-direct/range {v2 .. v15}, Landroidx/compose/material3/IconToggleButtonColors;-><init>(JJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultFilledIconToggleButtonColorsCached$material3(Landroidx/compose/material3/IconToggleButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final getDefaultFilledTonalIconButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultFilledTonalIconButtonColorsCached$material3()Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconButtonColors;
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledContainerOpacity()F
+
+    move-result v9
+
+    const/16 v13, 0xe
+
+    const/4 v14, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    invoke-static/range {v7 .. v14}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    const/4 v11, 0x0
+
+    invoke-direct/range {v2 .. v11}, Landroidx/compose/material3/IconButtonColors;-><init>(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultFilledTonalIconButtonColorsCached$material3(Landroidx/compose/material3/IconButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final getDefaultFilledTonalIconToggleButtonColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0}, Landroidx/compose/material3/ColorScheme;->getDefaultFilledTonalIconToggleButtonColorsCached$material3()Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    if-nez v1, :cond_0
+
+    new-instance v2, Landroidx/compose/material3/IconToggleButtonColors;
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getUnselectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v3
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getUnselectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v5
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledContainerOpacity()F
+
+    move-result v9
+
+    const/16 v13, 0xe
+
+    const/4 v14, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    invoke-static/range {v7 .. v14}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v11
+
+    const/16 v15, 0xe
+
+    const/16 v16, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    invoke-static/range {v9 .. v16}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getSelectedContainerColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v11
+
+    sget-object v1, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/FilledTonalIconButtonTokens;->getSelectedColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroidx/compose/material3/ColorSchemeKt;->fromToken(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;)J
+
+    move-result-wide v13
+
+    const/4 v15, 0x0
+
+    invoke-direct/range {v2 .. v15}, Landroidx/compose/material3/IconToggleButtonColors;-><init>(JJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    invoke-virtual {v0, v2}, Landroidx/compose/material3/ColorScheme;->setDefaultFilledTonalIconToggleButtonColorsCached$material3(Landroidx/compose/material3/IconToggleButtonColors;)V
+
+    return-object v2
+
+    :cond_0
+    return-object v1
+.end method
+
+.method public final getFilledShape(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+    .locals 2
+
+    const-string p0, "C(<get-filledShape>)853@40101L5:IconButtonDefaults.kt#uh7d8r"
+
+    const v0, 0x5bf53325
+
+    invoke-static {p1, v0, p0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, -0x1
+
+    const-string v1, "androidx.compose.material3.IconButtonDefaults.<get-filledShape> (IconButtonDefaults.kt:853)"
+
+    invoke-static {v0, p2, p0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getContainerShapeRound()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    move-result-object p0
+
+    const/4 p2, 0x6
+
+    invoke-static {p0, p1, p2}, Landroidx/compose/material3/ShapesKt;->getValue(Landroidx/compose/material3/tokens/ShapeKeyTokens;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final getOutlinedShape(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+    .locals 2
+
+    const-string p0, "C(<get-outlinedShape>)857@40261L5:IconButtonDefaults.kt#uh7d8r"
+
+    const v0, -0x65b4ef9b
+
+    invoke-static {p1, v0, p0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, -0x1
+
+    const-string v1, "androidx.compose.material3.IconButtonDefaults.<get-outlinedShape> (IconButtonDefaults.kt:857)"
+
+    invoke-static {v0, p2, p0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getContainerShapeRound()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    move-result-object p0
+
+    const/4 p2, 0x6
+
+    invoke-static {p0, p1, p2}, Landroidx/compose/material3/ShapesKt;->getValue(Landroidx/compose/material3/tokens/ShapeKeyTokens;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final getStandardShape(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+    .locals 2
+
+    const-string p0, "C(<get-standardShape>)849@39946L5:IconButtonDefaults.kt#uh7d8r"
+
+    const v0, -0x167a3625
+
+    invoke-static {p1, v0, p0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, -0x1
+
+    const-string v1, "androidx.compose.material3.IconButtonDefaults.<get-standardShape> (IconButtonDefaults.kt:849)"
+
+    invoke-static {v0, p2, p0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getContainerShapeRound()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    move-result-object p0
+
+    const/4 p2, 0x6
+
+    invoke-static {p0, p1, p2}, Landroidx/compose/material3/ShapesKt;->getValue(Landroidx/compose/material3/tokens/ShapeKeyTokens;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final iconButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;
+    .locals 11
+
+    const-string v0, "C(iconButtonColors)43@1790L7,44@1833L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, -0x3dd36e47
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.iconButtonColors (IconButtonDefaults.kt:42)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object p2
+
+    check-cast p2, Landroidx/compose/runtime/CompositionLocal;
+
+    const v0, 0x789c5f52
+
+    const-string v1, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    invoke-static {p1, v0, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {p1, p2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast p2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {p2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v0
+
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {p2, p1, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2, v0, v1}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroidx/compose/material3/IconButtonColors;->getContentColor-0d7_KjU()J
+
+    move-result-wide v2
+
+    invoke-static {v2, v3, v0, v1}, Landroidx/compose/ui/graphics/Color;->equals-impl0(JJ)Z
+
+    move-result p2
+
+    if-nez p2, :cond_1
+
+    sget-object p2, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {p2}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v2
+
+    const/16 v6, 0xe
+
+    const/4 v7, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v7}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    const/4 v9, 0x5
+
+    const/4 v10, 0x0
+
+    move-wide v3, v0
+
+    const-wide/16 v1, 0x0
+
+    const-wide/16 v5, 0x0
+
+    move-object v0, p0
+
+    invoke-static/range {v0 .. v10}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo$default(Landroidx/compose/material3/IconButtonColors;JJJJILjava/lang/Object;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    :cond_1
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_2
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_2
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final iconButtonColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;
+    .locals 16
+
+    move-object/from16 v0, p9
+
+    const-string v1, "C(iconButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color)73@3133L7,78@3368L11,79@3435L7:IconButtonDefaults.kt#uh7d8r"
+
+    const v2, -0x61b3ba5d
+
+    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v1, p11, 0x1
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v3
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v3, p1
+
+    :goto_0
+    and-int/lit8 v1, p11, 0x2
+
+    const-string v5, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    const v6, 0x789c5f52
+
+    if-eqz v1, :cond_1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/compose/runtime/CompositionLocal;
+
+    invoke-static {v0, v6, v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v1, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v7
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v7, p3
+
+    :goto_1
+    and-int/lit8 v1, p11, 0x4
+
+    if-eqz v1, :cond_2
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v9
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v9, p5
+
+    :goto_2
+    and-int/lit8 v1, p11, 0x8
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v1
+
+    const/16 v11, 0xe
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    move/from16 p3, v1
+
+    move-wide/from16 p1, v7
+
+    move/from16 p7, v11
+
+    move-object/from16 p8, v12
+
+    move/from16 p4, v13
+
+    move/from16 p5, v14
+
+    move/from16 p6, v15
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    move-wide/from16 v11, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v11, v7
+
+    move-wide/from16 v7, p7
+
+    :goto_3
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const/4 v1, -0x1
+
+    const-string v13, "androidx.compose.material3.IconButtonDefaults.iconButtonColors (IconButtonDefaults.kt:78)"
+
+    move/from16 v14, p10
+
+    invoke-static {v2, v14, v1, v13}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_4
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/compose/runtime/CompositionLocal;
+
+    invoke-static {v0, v6, v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v5
+
+    move-object/from16 v2, p0
+
+    invoke-virtual {v2, v1, v5, v6}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p1, v3
+
+    move-wide/from16 p7, v7
+
+    move-wide/from16 p5, v9
+
+    move-wide/from16 p3, v11
+
+    invoke-virtual/range {p0 .. p8}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo(JJJJ)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_5
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final iconButtonVibrantColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;
+    .locals 3
+
+    const-string v0, "C(iconButtonVibrantColors)110@4699L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, 0x6a4a827
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.iconButtonVibrantColors (IconButtonDefaults.kt:110)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final iconButtonVibrantColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;
+    .locals 14
+
+    move-object/from16 v0, p9
+
+    const-string v1, "C(iconButtonVibrantColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color)132@5742L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v2, 0x3dc6d375
+
+    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v1, p11, 0x1
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v3
+
+    goto :goto_0
+
+    :cond_0
+    move-wide v3, p1
+
+    :goto_0
+    and-int/lit8 v1, p11, 0x2
+
+    if-eqz v1, :cond_1
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v5
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v5, p3
+
+    :goto_1
+    and-int/lit8 v1, p11, 0x4
+
+    if-eqz v1, :cond_2
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v7
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v7, p5
+
+    :goto_2
+    and-int/lit8 v1, p11, 0x8
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v1
+
+    const/16 v9, 0xe
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    move/from16 p3, v1
+
+    move-wide p1, v5
+
+    move/from16 p7, v9
+
+    move-object/from16 p8, v10
+
+    move/from16 p4, v11
+
+    move/from16 p5, v12
+
+    move/from16 p6, v13
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v5
+
+    move-wide v9, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v9, v5
+
+    move-wide/from16 v5, p7
+
+    :goto_3
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const/4 v1, -0x1
+
+    const-string v11, "androidx.compose.material3.IconButtonDefaults.iconButtonVibrantColors (IconButtonDefaults.kt:132)"
+
+    move/from16 v12, p10
+
+    invoke-static {v2, v12, v1, v11}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_4
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    move-wide p1, v3
+
+    move-wide/from16 p7, v5
+
+    move-wide/from16 p5, v7
+
+    move-wide/from16 p3, v9
+
+    invoke-virtual/range {p0 .. p8}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo(JJJJ)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_5
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_5
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final iconToggleButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    const v1, -0x50cf6eaf
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    const-string v2, "C(iconToggleButtonColors)165@7229L7,166@7272L11:IconButtonDefaults.kt#uh7d8r"
+
+    invoke-static {v0, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    const/4 v2, -0x1
+
+    const-string v3, "androidx.compose.material3.IconButtonDefaults.iconToggleButtonColors (IconButtonDefaults.kt:164)"
+
+    move/from16 v4, p2
+
+    invoke-static {v1, v4, v2, v3}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/compose/runtime/CompositionLocal;
+
+    const v2, 0x789c5f52
+
+    const-string v3, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    invoke-static {v0, v2, v3}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v1, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v2
+
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v4, 0x6
+
+    invoke-virtual {v1, v0, v4}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    move-object/from16 v4, p0
+
+    invoke-virtual {v4, v1, v2, v3}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconToggleButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroidx/compose/material3/IconToggleButtonColors;->getContentColor-0d7_KjU()J
+
+    move-result-wide v4
+
+    invoke-static {v4, v5, v2, v3}, Landroidx/compose/ui/graphics/Color;->equals-impl0(JJ)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-interface {v0}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object v1
+
+    :cond_2
+    sget-object v4, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v4}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v4
+
+    const/16 v8, 0xe
+
+    const/4 v9, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-static/range {v2 .. v9}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    const/16 v15, 0x35
+
+    const/16 v16, 0x0
+
+    move-wide v5, v2
+
+    const-wide/16 v3, 0x0
+
+    const-wide/16 v7, 0x0
+
+    const-wide/16 v11, 0x0
+
+    const-wide/16 v13, 0x0
+
+    move-object v2, v1
+
+    invoke-static/range {v2 .. v16}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ$default(Landroidx/compose/material3/IconToggleButtonColors;JJJJJJILjava/lang/Object;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_3
+    invoke-interface {v0}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object v1
+.end method
+
+.method public final iconToggleButtonColors-5tl4gsc(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 19
+
+    move-object/from16 v0, p13
+
+    const-string v1, "C(iconToggleButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color,checkedContainerColor:c#ui.graphics.Color,checkedContentColor:c#ui.graphics.Color)196@8713L7,203@9068L11,204@9141L7:IconButtonDefaults.kt#uh7d8r"
+
+    const v2, 0x53921491
+
+    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v1, p15, 0x1
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v3
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v3, p1
+
+    :goto_0
+    and-int/lit8 v1, p15, 0x2
+
+    const-string v5, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    const v6, 0x789c5f52
+
+    if-eqz v1, :cond_1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/compose/runtime/CompositionLocal;
+
+    invoke-static {v0, v6, v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v1, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v7
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v7, p3
+
+    :goto_1
+    and-int/lit8 v1, p15, 0x4
+
+    if-eqz v1, :cond_2
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v9
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v9, p5
+
+    :goto_2
+    and-int/lit8 v1, p15, 0x8
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v1
+
+    const/16 v11, 0xe
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    move/from16 p3, v1
+
+    move-wide/from16 p1, v7
+
+    move/from16 p7, v11
+
+    move-object/from16 p8, v12
+
+    move/from16 p4, v13
+
+    move/from16 p5, v14
+
+    move/from16 p6, v15
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    move-wide/from16 v11, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v11, v7
+
+    move-wide/from16 v7, p7
+
+    :goto_3
+    and-int/lit8 v1, p15, 0x10
+
+    if-eqz v1, :cond_4
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v13
+
+    goto :goto_4
+
+    :cond_4
+    move-wide/from16 v13, p9
+
+    :goto_4
+    and-int/lit8 v1, p15, 0x20
+
+    if-eqz v1, :cond_5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v15
+
+    goto :goto_5
+
+    :cond_5
+    move-wide/from16 v15, p11
+
+    :goto_5
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    const/4 v1, -0x1
+
+    const-string v6, "androidx.compose.material3.IconButtonDefaults.iconToggleButtonColors (IconButtonDefaults.kt:203)"
+
+    move-wide/from16 v17, v3
+
+    move/from16 v3, p14
+
+    invoke-static {v2, v3, v1, v6}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    goto :goto_6
+
+    :cond_6
+    move-wide/from16 v17, v3
+
+    :goto_6
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/compose/runtime/CompositionLocal;
+
+    const v3, 0x789c5f52
+
+    invoke-static {v0, v3, v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v2
+
+    move-object/from16 v4, p0
+
+    invoke-virtual {v4, v1, v2, v3}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconToggleButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p7, v7
+
+    move-wide/from16 p5, v9
+
+    move-wide/from16 p3, v11
+
+    move-wide/from16 p9, v13
+
+    move-wide/from16 p11, v15
+
+    move-wide/from16 p1, v17
+
+    invoke-virtual/range {p0 .. p12}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ(JJJJJJ)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_7
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final iconToggleButtonVibrantColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 3
+
+    const-string v0, "C(iconToggleButtonVibrantColors)241@10812L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, 0x689b3127
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.iconToggleButtonVibrantColors (IconButtonDefaults.kt:241)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconToggleButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final iconToggleButtonVibrantColors-5tl4gsc(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 16
+
+    move-object/from16 v0, p13
+
+    const-string v1, "C(iconToggleButtonVibrantColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color,checkedContainerColor:c#ui.graphics.Color,checkedContentColor:c#ui.graphics.Color)267@12180L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v2, -0x3d3bcb05
+
+    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v1, p15, 0x1
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v3
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v3, p1
+
+    :goto_0
+    and-int/lit8 v1, p15, 0x2
+
+    if-eqz v1, :cond_1
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v5
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v5, p3
+
+    :goto_1
+    and-int/lit8 v1, p15, 0x4
+
+    if-eqz v1, :cond_2
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v7
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v7, p5
+
+    :goto_2
+    and-int/lit8 v1, p15, 0x8
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/StandardIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/StandardIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v1
+
+    const/16 v9, 0xe
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    move/from16 p3, v1
+
+    move-wide/from16 p1, v5
+
+    move/from16 p7, v9
+
+    move-object/from16 p8, v10
+
+    move/from16 p4, v11
+
+    move/from16 p5, v12
+
+    move/from16 p6, v13
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v5
+
+    move-wide/from16 v9, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v9, v5
+
+    move-wide/from16 v5, p7
+
+    :goto_3
+    and-int/lit8 v1, p15, 0x10
+
+    if-eqz v1, :cond_4
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v11
+
+    goto :goto_4
+
+    :cond_4
+    move-wide/from16 v11, p9
+
+    :goto_4
+    and-int/lit8 v1, p15, 0x20
+
+    if-eqz v1, :cond_5
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v13
+
+    goto :goto_5
+
+    :cond_5
+    move-wide/from16 v13, p11
+
+    :goto_5
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    const/4 v1, -0x1
+
+    const-string v15, "androidx.compose.material3.IconButtonDefaults.iconToggleButtonVibrantColors (IconButtonDefaults.kt:267)"
+
+    move-wide/from16 p1, v3
+
+    move/from16 v3, p14
+
+    invoke-static {v2, v3, v1, v15}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    goto :goto_6
+
+    :cond_6
+    move-wide/from16 p1, v3
+
+    :goto_6
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    move-object/from16 v2, p0
+
+    invoke-virtual {v2, v1}, Landroidx/compose/material3/IconButtonDefaults;->defaultIconToggleButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p7, v5
+
+    move-wide/from16 p5, v7
+
+    move-wide/from16 p3, v9
+
+    move-wide/from16 p9, v11
+
+    move-wide/from16 p11, v13
+
+    invoke-virtual/range {p0 .. p12}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ(JJJJJJ)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_7
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final outlinedIconButtonBorder(ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+    .locals 8
+
+    const-string p0, "C(outlinedIconButtonBorder)N(enabled)819@38754L7,826@38979L83:IconButtonDefaults.kt#uh7d8r"
+
+    const v0, -0x4bbc6f68
+
+    invoke-static {p2, v0, p0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, -0x1
+
+    const-string v1, "androidx.compose.material3.IconButtonDefaults.outlinedIconButtonBorder (IconButtonDefaults.kt:818)"
+
+    invoke-static {v0, p3, p0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object p0
+
+    check-cast p0, Landroidx/compose/runtime/CompositionLocal;
+
+    const p3, 0x789c5f52
+
+    const-string v0, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    invoke-static {p2, p3, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {p2, p0}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-static {p2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast p0, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {p0}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v0
+
+    if-nez p1, :cond_1
+
+    sget-object p0, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v2
+
+    const/16 v6, 0xe
+
+    const/4 v7, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v7}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v0
+
+    :cond_1
+    const p0, -0x4e5e0975
+
+    const-string p1, "CC(remember):IconButtonDefaults.kt#9igjgp"
+
+    invoke-static {p2, p0, p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {p2, v0, v1}, Landroidx/compose/runtime/Composer;->changed(J)Z
+
+    move-result p0
+
+    invoke-interface {p2}, Landroidx/compose/runtime/Composer;->rememberedValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-nez p0, :cond_2
+
+    sget-object p0, Landroidx/compose/runtime/Composer;->Companion:Landroidx/compose/runtime/Composer$Companion;
+
+    invoke-virtual {p0}, Landroidx/compose/runtime/Composer$Companion;->getEmpty()Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-ne p1, p0, :cond_3
+
+    :cond_2
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getOutlinedOutlineWidth-D9Ej5fM()F
+
+    move-result p0
+
+    invoke-static {p0, v0, v1}, Landroidx/compose/foundation/BorderStrokeKt;->BorderStroke-cXLIe8U(FJ)Landroidx/compose/foundation/BorderStroke;
+
+    move-result-object p1
+
+    invoke-interface {p2, p1}, Landroidx/compose/runtime/Composer;->updateRememberedValue(Ljava/lang/Object;)V
+
+    :cond_3
+    check-cast p1, Landroidx/compose/foundation/BorderStroke;
+
+    invoke-static {p2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_4
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_4
+    invoke-static {p2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p1
+.end method
+
+.method public final outlinedIconButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;
+    .locals 11
+
+    const v0, 0x5eda9877
+
+    invoke-interface {p1, v0}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    const-string v1, "C(outlinedIconButtonColors)514@24910L7,515@24953L11:IconButtonDefaults.kt#uh7d8r"
+
+    invoke-static {p1, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    const/4 v1, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.outlinedIconButtonColors (IconButtonDefaults.kt:513)"
+
+    invoke-static {v0, p2, v1, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object p2
+
+    check-cast p2, Landroidx/compose/runtime/CompositionLocal;
+
+    const v0, 0x789c5f52
+
+    const-string v1, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    invoke-static {p1, v0, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {p1, p2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast p2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {p2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v0
+
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {p2, p1, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2, v0, v1}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroidx/compose/material3/IconButtonColors;->getContentColor-0d7_KjU()J
+
+    move-result-wide v2
+
+    invoke-static {v2, v3, v0, v1}, Landroidx/compose/ui/graphics/Color;->equals-impl0(JJ)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_2
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-interface {p1}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object p0
+
+    :cond_2
+    sget-object p2, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {p2}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v2
+
+    const/16 v6, 0xe
+
+    const/4 v7, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v7}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    const/4 v9, 0x5
+
+    const/4 v10, 0x0
+
+    move-wide v3, v0
+
+    const-wide/16 v1, 0x0
+
+    const-wide/16 v5, 0x0
+
+    move-object v0, p0
+
+    invoke-static/range {v0 .. v10}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo$default(Landroidx/compose/material3/IconButtonColors;JJJJILjava/lang/Object;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_3
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_3
+    invoke-interface {p1}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object p0
+.end method
+
+.method public final outlinedIconButtonColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;
+    .locals 16
+
+    move-object/from16 v0, p9
+
+    const-string v1, "C(outlinedIconButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color)542@26100L7,547@26335L11,548@26410L7:IconButtonDefaults.kt#uh7d8r"
+
+    const v2, -0x4fa076db
+
+    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v1, p11, 0x1
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v3
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v3, p1
+
+    :goto_0
+    and-int/lit8 v1, p11, 0x2
+
+    const-string v5, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    const v6, 0x789c5f52
+
+    if-eqz v1, :cond_1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/compose/runtime/CompositionLocal;
+
+    invoke-static {v0, v6, v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v1, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v7
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v7, p3
+
+    :goto_1
+    and-int/lit8 v1, p11, 0x4
+
+    if-eqz v1, :cond_2
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v9
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v9, p5
+
+    :goto_2
+    and-int/lit8 v1, p11, 0x8
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v1
+
+    const/16 v11, 0xe
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    move/from16 p3, v1
+
+    move-wide/from16 p1, v7
+
+    move/from16 p7, v11
+
+    move-object/from16 p8, v12
+
+    move/from16 p4, v13
+
+    move/from16 p5, v14
+
+    move/from16 p6, v15
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v7
+
+    move-wide/from16 v11, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v11, v7
+
+    move-wide/from16 v7, p7
+
+    :goto_3
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const/4 v1, -0x1
+
+    const-string v13, "androidx.compose.material3.IconButtonDefaults.outlinedIconButtonColors (IconButtonDefaults.kt:547)"
+
+    move/from16 v14, p10
+
+    invoke-static {v2, v14, v1, v13}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_4
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/compose/runtime/CompositionLocal;
+
+    invoke-static {v0, v6, v5}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v5
+
+    move-object/from16 v2, p0
+
+    invoke-virtual {v2, v1, v5, v6}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p1, v3
+
+    move-wide/from16 p7, v7
+
+    move-wide/from16 p5, v9
+
+    move-wide/from16 p3, v11
+
+    invoke-virtual/range {p0 .. p8}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo(JJJJ)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_5
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final outlinedIconButtonVibrantBorder(ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+    .locals 8
+
+    const-string p0, "C(outlinedIconButtonVibrantBorder)N(enabled)837@39473L5,844@39696L83:IconButtonDefaults.kt#uh7d8r"
+
+    const v0, -0x7f89abda
+
+    invoke-static {p2, v0, p0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, -0x1
+
+    const-string v1, "androidx.compose.material3.IconButtonDefaults.outlinedIconButtonVibrantBorder (IconButtonDefaults.kt:836)"
+
+    invoke-static {v0, p3, p0, v1}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p0, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getOutlineColor()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;
+
+    move-result-object p0
+
+    const/4 p3, 0x6
+
+    invoke-static {p0, p2, p3}, Landroidx/compose/material3/ColorSchemeKt;->getValue(Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;Landroidx/compose/runtime/Composer;I)J
+
+    move-result-wide v0
+
+    if-nez p1, :cond_1
+
+    sget-object p0, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v2
+
+    const/16 v6, 0xe
+
+    const/4 v7, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v7}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v0
+
+    :cond_1
+    const p0, 0x3c3211b9
+
+    const-string p1, "CC(remember):IconButtonDefaults.kt#9igjgp"
+
+    invoke-static {p2, p0, p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {p2, v0, v1}, Landroidx/compose/runtime/Composer;->changed(J)Z
+
+    move-result p0
+
+    invoke-interface {p2}, Landroidx/compose/runtime/Composer;->rememberedValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-nez p0, :cond_2
+
+    sget-object p0, Landroidx/compose/runtime/Composer;->Companion:Landroidx/compose/runtime/Composer$Companion;
+
+    invoke-virtual {p0}, Landroidx/compose/runtime/Composer$Companion;->getEmpty()Ljava/lang/Object;
+
+    move-result-object p0
+
+    if-ne p1, p0, :cond_3
+
+    :cond_2
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getOutlinedOutlineWidth-D9Ej5fM()F
+
+    move-result p0
+
+    invoke-static {p0, v0, v1}, Landroidx/compose/foundation/BorderStrokeKt;->BorderStroke-cXLIe8U(FJ)Landroidx/compose/foundation/BorderStroke;
+
+    move-result-object p1
+
+    invoke-interface {p2, p1}, Landroidx/compose/runtime/Composer;->updateRememberedValue(Ljava/lang/Object;)V
+
+    :cond_3
+    check-cast p1, Landroidx/compose/foundation/BorderStroke;
+
+    invoke-static {p2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_4
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_4
+    invoke-static {p2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p1
+.end method
+
+.method public final outlinedIconButtonVibrantColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconButtonColors;
+    .locals 3
+
+    const-string v0, "C(outlinedIconButtonVibrantColors)581@27717L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, -0x359cd057
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.outlinedIconButtonVibrantColors (IconButtonDefaults.kt:581)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final outlinedIconButtonVibrantColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconButtonColors;
+    .locals 14
+
+    move-object/from16 v0, p9
+
+    const-string v1, "C(outlinedIconButtonVibrantColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color)603@28773L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v2, -0x1095064d
+
+    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v1, p11, 0x1
+
+    if-eqz v1, :cond_0
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v3
+
+    goto :goto_0
+
+    :cond_0
+    move-wide v3, p1
+
+    :goto_0
+    and-int/lit8 v1, p11, 0x2
+
+    if-eqz v1, :cond_1
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v5
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v5, p3
+
+    :goto_1
+    and-int/lit8 v1, p11, 0x4
+
+    if-eqz v1, :cond_2
+
+    sget-object v1, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v7
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v7, p5
+
+    :goto_2
+    and-int/lit8 v1, p11, 0x8
+
+    if-eqz v1, :cond_3
+
+    sget-object v1, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v1}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v1
+
+    const/16 v9, 0xe
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    move/from16 p3, v1
+
+    move-wide p1, v5
+
+    move/from16 p7, v9
+
+    move-object/from16 p8, v10
+
+    move/from16 p4, v11
+
+    move/from16 p5, v12
+
+    move/from16 p6, v13
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v5
+
+    move-wide v9, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v9, v5
+
+    move-wide/from16 v5, p7
+
+    :goto_3
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const/4 v1, -0x1
+
+    const-string v11, "androidx.compose.material3.IconButtonDefaults.outlinedIconButtonVibrantColors (IconButtonDefaults.kt:603)"
+
+    move/from16 v12, p10
+
+    invoke-static {v2, v12, v1, v11}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_4
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    move-wide p1, v3
+
+    move-wide/from16 p7, v5
+
+    move-wide/from16 p5, v7
+
+    move-wide/from16 p3, v9
+
+    invoke-virtual/range {p0 .. p8}, Landroidx/compose/material3/IconButtonColors;->copy-jRlVdoo(JJJJ)Landroidx/compose/material3/IconButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_5
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_5
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final outlinedIconToggleButtonBorder(ZZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+    .locals 3
+
+    const v0, 0x733ddaa8
+
+    invoke-interface {p3, v0}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    const-string v1, "C(outlinedIconToggleButtonBorder)N(enabled,checked)790@37646L33:IconButtonDefaults.kt#uh7d8r"
+
+    invoke-static {p3, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    const/4 v1, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.outlinedIconToggleButtonBorder (IconButtonDefaults.kt:786)"
+
+    invoke-static {v0, p4, v1, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    if-eqz p2, :cond_2
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-interface {p3}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_2
+    and-int/lit8 p2, p4, 0xe
+
+    shr-int/lit8 p4, p4, 0x3
+
+    and-int/lit8 p4, p4, 0x70
+
+    or-int/2addr p2, p4
+
+    invoke-virtual {p0, p1, p3, p2}, Landroidx/compose/material3/IconButtonDefaults;->outlinedIconButtonBorder(ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_3
+    invoke-interface {p3}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object p0
+.end method
+
+.method public final outlinedIconToggleButtonColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 17
+
+    move-object/from16 v0, p1
+
+    const v1, -0x31bb94f1
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    const-string v2, "C(outlinedIconToggleButtonColors)637@30317L7,638@30360L11:IconButtonDefaults.kt#uh7d8r"
+
+    invoke-static {v0, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    const/4 v2, -0x1
+
+    const-string v3, "androidx.compose.material3.IconButtonDefaults.outlinedIconToggleButtonColors (IconButtonDefaults.kt:636)"
+
+    move/from16 v4, p2
+
+    invoke-static {v1, v4, v2, v3}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/compose/runtime/CompositionLocal;
+
+    const v2, 0x789c5f52
+
+    const-string v3, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    invoke-static {v0, v2, v3}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v1, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v1}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v2
+
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v4, 0x6
+
+    invoke-virtual {v1, v0, v4}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    move-object/from16 v4, p0
+
+    invoke-virtual {v4, v1, v2, v3}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconToggleButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroidx/compose/material3/IconToggleButtonColors;->getContentColor-0d7_KjU()J
+
+    move-result-wide v4
+
+    invoke-static {v4, v5, v2, v3}, Landroidx/compose/ui/graphics/Color;->equals-impl0(JJ)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-interface {v0}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object v1
+
+    :cond_2
+    sget-object v4, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v4}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v4
+
+    const/16 v8, 0xe
+
+    const/4 v9, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-static/range {v2 .. v9}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v9
+
+    const/16 v15, 0x35
+
+    const/16 v16, 0x0
+
+    move-wide v5, v2
+
+    const-wide/16 v3, 0x0
+
+    const-wide/16 v7, 0x0
+
+    const-wide/16 v11, 0x0
+
+    const-wide/16 v13, 0x0
+
+    move-object v2, v1
+
+    invoke-static/range {v2 .. v16}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ$default(Landroidx/compose/material3/IconToggleButtonColors;JJJJJJILjava/lang/Object;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_3
+    invoke-interface {v0}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object v1
+.end method
+
+.method public final outlinedIconToggleButtonColors-5tl4gsc(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 18
+
+    move-object/from16 v0, p13
+
+    move/from16 v1, p14
+
+    const-string v2, "C(outlinedIconToggleButtonColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color,checkedContainerColor:c#ui.graphics.Color,checkedContentColor:c#ui.graphics.Color)668@31784L7,673@32066L38,675@32160L11,676@32241L7:IconButtonDefaults.kt#uh7d8r"
+
+    const v3, -0x1eac8ded
+
+    invoke-static {v0, v3, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v2, p15, 0x1
+
+    if-eqz v2, :cond_0
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v4
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v4, p1
+
+    :goto_0
+    and-int/lit8 v2, p15, 0x2
+
+    const-string v6, "CC(<get-current>):CompositionLocal.kt#9igjgp"
+
+    const v7, 0x789c5f52
+
+    if-eqz v2, :cond_1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/compose/runtime/CompositionLocal;
+
+    invoke-static {v0, v7, v6}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v8
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v8, p3
+
+    :goto_1
+    and-int/lit8 v2, p15, 0x4
+
+    if-eqz v2, :cond_2
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v10
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v10, p5
+
+    :goto_2
+    and-int/lit8 v2, p15, 0x8
+
+    if-eqz v2, :cond_3
+
+    sget-object v2, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v2}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v2
+
+    const/16 v12, 0xe
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    const/16 v16, 0x0
+
+    move/from16 p3, v2
+
+    move-wide/from16 p1, v8
+
+    move/from16 p7, v12
+
+    move-object/from16 p8, v13
+
+    move/from16 p4, v14
+
+    move/from16 p5, v15
+
+    move/from16 p6, v16
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v8
+
+    move-wide/from16 v12, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v12, v8
+
+    move-wide/from16 v8, p7
+
+    :goto_3
+    and-int/lit8 v2, p15, 0x10
+
+    if-eqz v2, :cond_4
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v14
+
+    goto :goto_4
+
+    :cond_4
+    move-wide/from16 v14, p9
+
+    :goto_4
+    and-int/lit8 v2, p15, 0x20
+
+    if-eqz v2, :cond_5
+
+    shr-int/lit8 v2, v1, 0xc
+
+    and-int/lit8 v2, v2, 0xe
+
+    invoke-static {v14, v15, v0, v2}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide v16
+
+    goto :goto_5
+
+    :cond_5
+    move-wide/from16 v16, p11
+
+    :goto_5
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_6
+
+    const/4 v2, -0x1
+
+    const-string v7, "androidx.compose.material3.IconButtonDefaults.outlinedIconToggleButtonColors (IconButtonDefaults.kt:675)"
+
+    invoke-static {v3, v1, v2, v7}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_6
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/material3/ContentColorKt;->getLocalContentColor()Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/compose/runtime/CompositionLocal;
+
+    const v3, 0x789c5f52
+
+    invoke-static {v0, v3, v6}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-interface {v0, v2}, Landroidx/compose/runtime/Composer;->consume(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    check-cast v2, Landroidx/compose/ui/graphics/Color;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color;->unbox-impl()J
+
+    move-result-wide v2
+
+    move-object/from16 v6, p0
+
+    invoke-virtual {v6, v1, v2, v3}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconToggleButtonColors-4WTKRHQ$material3(Landroidx/compose/material3/ColorScheme;J)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p1, v4
+
+    move-wide/from16 p7, v8
+
+    move-wide/from16 p5, v10
+
+    move-wide/from16 p3, v12
+
+    move-wide/from16 p9, v14
+
+    move-wide/from16 p11, v16
+
+    invoke-virtual/range {p0 .. p12}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ(JJJJJJ)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_7
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final outlinedIconToggleButtonVibrantBorder(ZZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+    .locals 3
+
+    const v0, 0x177c504e
+
+    invoke-interface {p3, v0}, Landroidx/compose/runtime/Composer;->startReplaceGroup(I)V
+
+    const-string v1, "C(outlinedIconToggleButtonVibrantBorder)N(enabled,checked)805@38193L40:IconButtonDefaults.kt#uh7d8r"
+
+    invoke-static {p3, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    const/4 v1, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.outlinedIconToggleButtonVibrantBorder (IconButtonDefaults.kt:801)"
+
+    invoke-static {v0, p4, v1, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    if-eqz p2, :cond_2
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-interface {p3}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_2
+    and-int/lit8 p2, p4, 0xe
+
+    shr-int/lit8 p4, p4, 0x3
+
+    and-int/lit8 p4, p4, 0x70
+
+    or-int/2addr p2, p4
+
+    invoke-virtual {p0, p1, p3, p2}, Landroidx/compose/material3/IconButtonDefaults;->outlinedIconButtonVibrantBorder(ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/BorderStroke;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_3
+    invoke-interface {p3}, Landroidx/compose/runtime/Composer;->endReplaceGroup()V
+
+    return-object p0
+.end method
+
+.method public final outlinedIconToggleButtonVibrantColors(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 3
+
+    const-string v0, "C(outlinedIconToggleButtonVibrantColors)719@34133L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v1, -0x49af7a57
+
+    invoke-static {p1, v1, v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, -0x1
+
+    const-string v2, "androidx.compose.material3.IconButtonDefaults.outlinedIconToggleButtonVibrantColors (IconButtonDefaults.kt:719)"
+
+    invoke-static {v1, p2, v0, v2}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    :cond_0
+    sget-object p2, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v0, 0x6
+
+    invoke-virtual {p2, p1, v0}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconToggleButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object p0
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_1
+    invoke-static {p1}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object p0
+.end method
+
+.method public final outlinedIconToggleButtonVibrantColors-5tl4gsc(JJJJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/IconToggleButtonColors;
+    .locals 16
+
+    move-object/from16 v0, p13
+
+    move/from16 v1, p14
+
+    const-string v2, "C(outlinedIconToggleButtonVibrantColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,disabledContainerColor:c#ui.graphics.Color,disabledContentColor:c#ui.graphics.Color,checkedContainerColor:c#ui.graphics.Color,checkedContentColor:c#ui.graphics.Color)743@35442L38,745@35536L11:IconButtonDefaults.kt#uh7d8r"
+
+    const v3, -0x876fec7
+
+    invoke-static {v0, v3, v2}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerStart(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+
+    and-int/lit8 v2, p15, 0x1
+
+    if-eqz v2, :cond_0
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v4
+
+    goto :goto_0
+
+    :cond_0
+    move-wide/from16 v4, p1
+
+    :goto_0
+    and-int/lit8 v2, p15, 0x2
+
+    if-eqz v2, :cond_1
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v6
+
+    goto :goto_1
+
+    :cond_1
+    move-wide/from16 v6, p3
+
+    :goto_1
+    and-int/lit8 v2, p15, 0x4
+
+    if-eqz v2, :cond_2
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v8
+
+    goto :goto_2
+
+    :cond_2
+    move-wide/from16 v8, p5
+
+    :goto_2
+    and-int/lit8 v2, p15, 0x8
+
+    if-eqz v2, :cond_3
+
+    sget-object v2, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;
+
+    invoke-virtual {v2}, Landroidx/compose/material3/tokens/OutlinedIconButtonTokens;->getDisabledOpacity()F
+
+    move-result v2
+
+    const/16 v10, 0xe
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    move/from16 p3, v2
+
+    move-wide/from16 p1, v6
+
+    move/from16 p7, v10
+
+    move-object/from16 p8, v11
+
+    move/from16 p4, v12
+
+    move/from16 p5, v13
+
+    move/from16 p6, v14
+
+    invoke-static/range {p1 .. p8}, Landroidx/compose/ui/graphics/Color;->copy-wmQWz5c$default(JFFFFILjava/lang/Object;)J
+
+    move-result-wide v6
+
+    move-wide/from16 v10, p1
+
+    goto :goto_3
+
+    :cond_3
+    move-wide v10, v6
+
+    move-wide/from16 v6, p7
+
+    :goto_3
+    and-int/lit8 v2, p15, 0x10
+
+    if-eqz v2, :cond_4
+
+    sget-object v2, Landroidx/compose/ui/graphics/Color;->Companion:Landroidx/compose/ui/graphics/Color$Companion;
+
+    invoke-virtual {v2}, Landroidx/compose/ui/graphics/Color$Companion;->getUnspecified-0d7_KjU()J
+
+    move-result-wide v12
+
+    goto :goto_4
+
+    :cond_4
+    move-wide/from16 v12, p9
+
+    :goto_4
+    and-int/lit8 v2, p15, 0x20
+
+    if-eqz v2, :cond_5
+
+    shr-int/lit8 v2, v1, 0xc
+
+    and-int/lit8 v2, v2, 0xe
+
+    invoke-static {v12, v13, v0, v2}, Landroidx/compose/material3/ColorSchemeKt;->contentColorFor-ek8zF_U(JLandroidx/compose/runtime/Composer;I)J
+
+    move-result-wide v14
+
+    goto :goto_5
+
+    :cond_5
+    move-wide/from16 v14, p11
+
+    :goto_5
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_6
+
+    const/4 v2, -0x1
+
+    move-wide/from16 p1, v4
+
+    const-string v4, "androidx.compose.material3.IconButtonDefaults.outlinedIconToggleButtonVibrantColors (IconButtonDefaults.kt:745)"
+
+    invoke-static {v3, v1, v2, v4}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
+
+    goto :goto_6
+
+    :cond_6
+    move-wide/from16 p1, v4
+
+    :goto_6
+    sget-object v1, Landroidx/compose/material3/MaterialTheme;->INSTANCE:Landroidx/compose/material3/MaterialTheme;
+
+    const/4 v2, 0x6
+
+    invoke-virtual {v1, v0, v2}, Landroidx/compose/material3/MaterialTheme;->getColorScheme(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/ColorScheme;
+
+    move-result-object v1
+
+    move-object/from16 v2, p0
+
+    invoke-virtual {v2, v1}, Landroidx/compose/material3/IconButtonDefaults;->defaultOutlinedIconToggleButtonVibrantColors$material3(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    move-object/from16 p0, v1
+
+    move-wide/from16 p7, v6
+
+    move-wide/from16 p5, v8
+
+    move-wide/from16 p3, v10
+
+    move-wide/from16 p9, v12
+
+    move-wide/from16 p11, v14
+
+    invoke-virtual/range {p0 .. p12}, Landroidx/compose/material3/IconToggleButtonColors;->copy-tNS2XkQ(JJJJJJ)Landroidx/compose/material3/IconToggleButtonColors;
+
+    move-result-object v1
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7
+
+    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
+
+    :cond_7
+    invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+
+    return-object v1
+.end method
+
+.method public final smallContainerSize-N-wlBFI$material3(I)J
+    .locals 0
+
+    sget-object p0, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->Companion:Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;->getNarrow-rc6NtMs()I
+
+    move-result p0
+
+    invoke-static {p1, p0}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->equals-impl0(II)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getNarrowLeadingSpace-D9Ej5fM()F
+
+    move-result p0
+
+    sget-object p1, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p1}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getNarrowTrailingSpace-D9Ej5fM()F
+
+    move-result p1
+
+    add-float/2addr p0, p1
+
+    invoke-static {p0}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result p0
+
+    goto :goto_0
+
+    :cond_0
+    sget-object p0, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->Companion:Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;->getUniform-rc6NtMs()I
+
+    move-result p0
+
+    invoke-static {p1, p0}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->equals-impl0(II)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getDefaultLeadingSpace-D9Ej5fM()F
+
+    move-result p0
+
+    sget-object p1, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p1}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getDefaultLeadingSpace-D9Ej5fM()F
+
+    move-result p1
+
+    add-float/2addr p0, p1
+
+    invoke-static {p0}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result p0
+
+    goto :goto_0
+
+    :cond_1
+    sget-object p0, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->Companion:Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption$Companion;->getWide-rc6NtMs()I
+
+    move-result p0
+
+    invoke-static {p1, p0}, Landroidx/compose/material3/IconButtonDefaults$IconButtonWidthOption;->equals-impl0(II)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    sget-object p0, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p0}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getWideLeadingSpace-D9Ej5fM()F
+
+    move-result p0
+
+    sget-object p1, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p1}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getWideTrailingSpace-D9Ej5fM()F
+
+    move-result p1
+
+    add-float/2addr p0, p1
+
+    invoke-static {p0}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result p0
+
+    goto :goto_0
+
+    :cond_2
+    const/4 p0, 0x0
+
+    invoke-static {p0}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result p0
+
+    :goto_0
+    sget-object p1, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p1}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getIconSize-D9Ej5fM()F
+
+    move-result p1
+
+    add-float/2addr p1, p0
+
+    invoke-static {p1}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    move-result p0
+
+    sget-object p1, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/SmallIconButtonTokens;
+
+    invoke-virtual {p1}, Landroidx/compose/material3/tokens/SmallIconButtonTokens;->getContainerHeight-D9Ej5fM()F
+
+    move-result p1
+
+    invoke-static {p0, p1}, Landroidx/compose/ui/unit/DpKt;->DpSize-YgX7TsA(FF)J
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
