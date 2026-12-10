@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  资源保留规则：
+  Lua 侧 gg.getRaw(name) 会通过 resources.getIdentifier(name, "raw", pkg) 动态读取 raw，
+  R8 资源裁剪看不到这些字符串引用，必须显式保留，否则 release 包会丢失 raw 资源。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/*" />

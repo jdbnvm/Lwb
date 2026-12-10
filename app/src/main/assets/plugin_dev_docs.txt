@@ -1,0 +1,684 @@
+--------------------------------------------------------------------
+GGLwb 插件开发 & 驱动对接完整手册（可直接整篇复制给 AI）
+--------------------------------------------------------------------
+
+【这份文档怎么用】
+• 想写插件 → 看第 1~8 章
+• 想让自己写的内核驱动被修改器识别 → 看第 9 章
+• 不想写内核驱动 → 看第 10 章（用后端插件对接）
+• 想让 AI 帮你写 → 直接整篇复制给它，末尾有现成提示词模板
+
+
+====================================================================
+第 0 章 · 给 AI 的上下文（先读这节）
+====================================================================
+
+项目：GGLwb，Android 内存修改器，类似 GameGuardian。
+技术栈：Kotlin + Jetpack Compose + C++20 + JNI + CMake。
+目标平台：Android，minSdk 24，主力 ABI arm64-v8a。
+
+插件机制：
+• 插件是一个 .so（C/C++ 或 Rust 编译），由宿主 App 用 dlopen 加载。
+• 插件包是 zip（改名 .xplg），内含 manifest.json + lib/<abi>/xxx.so。
+• 插件与宿主**同进程**运行，**没有沙箱**：插件崩溃 = 宿主崩溃。
+
+三条硬约束（违反必失败）：
+1. 所有导出符号必须 C 链接（extern "C" 或 __attribute__((visibility("default")))），不能加 static。
+2. XieHostApi 结构体必须**原样声明**（字段顺序、类型、尾部 reserved[4] 都不能改）。
+3. 插件 malloc 的字符串由插件的 xie_plugin_free_string 释放；
+   宿主分配的字符串由 host_free 释放。**绝对不能混用**。
+
+
+====================================================================
+第 1 章 · 插件包结构
+====================================================================
+
+myplugin.xplg         （本质是 zip，改名即可）
+├── manifest.json     必需
+└── lib/
+    ├── arm64-v8a/libmyplugin.so    至少一个 ABI
+    ├── armeabi-v7a/libmyplugin.so  可选
+    └── x86_64/libmyplugin.so       可选
+
+宿主按设备 ABI 在包内挑选 so：
+  lib/<abi>/<entry 文件名> → lib/<abi>/lib<id末段>.so → entry 原路径 → 任意匹配 ABI 的 so
+解包位置：<App私有目录>/plugins/<id>/
+选中记录：entry_resolved（宿主写的实际 so 路径）
+
+
+====================================================================
+第 2 章 · manifest.json 全部字段
+====================================================================
+
+{
+  "id": "com.example.hello",        必需  插件唯一标识，只允许字母/数字/./-/_，不得含 ..
+  "name": "Hello Plugin",            必需  显示名称
+  "version": "1.0.0",                必需  版本号
+  "api": 2,                          必需  插件 ABI 版本：1 或 2（要用后端能力必须写 2）
+  "entry": "lib/arm64-v8a/libhello.so", 必需  入口 so 相对路径，不得为空、不得含 ..
+  "author": "某某",                   可选  作者名
+  "description": "插件说明",          可选  描述
+  "commands": [                      可选  命令表，扩展页据此渲染按钮
+    { "cmd": "ping", "desc": "返回 pong" }
+  ]
+}
+
+注意：
+• commands[].cmd 必须与插件里 xie_plugin_on_command 判断的字符串一致，
+  否则界面上能点但插件不认（表现为「点了没反应」）。
+• manifest.json 内容必须与 xie_plugin_manifest() 返回的字符串**完全一致**。
+• api 写 2 才能用后端插件能力；写 1 仍能正常加载（向后兼容）。
+
+
+====================================================================
+第 3 章 · 必须导出的 6 个符号
+====================================================================
+
+uint32_t xie_plugin_abi_version(void);
+    返回 1 或 2。返回其它值（0、3+）宿主判定不支持并拒绝加载。
+
+const char* xie_plugin_manifest(void);
+    返回**静态 JSON 字符串**（内容与 manifest.json 一致），不可为 NULL。
+
+int32_t xie_plugin_on_load(const XieHostApi* host);
+    初始化入口，把 host 指针存到全局变量。返回 0 = 成功；
+    非 0 宿主立刻 dlclose 卸载。
+
+char* xie_plugin_on_command(const char* json_in);
+    执行一条命令。返回**插件自行 malloc** 的 JSON 字符串；
+    返回 NULL 表示失败。该字符串之后由宿主调用 xie_plugin_free_string 释放。
+
+void xie_plugin_on_unload(void);
+    卸载前清理。返回前必须 join/stop 所有自建线程。
+
+void xie_plugin_free_string(char* ptr);
+    释放插件自己分配的字符串。必须与 on_command 里的分配方式配对
+    （malloc/free，或 Rust 的 CString::into_raw / from_raw）。
+
+线程模型：
+• on_command 在宿主调用线程**同步**执行。不要在里做几秒以上的阻塞操作。
+• 插件自建线程可以随时调用 vtable 能力（宿主已处理线程 attach）。
+• on_unload 返回前，插件自建线程必须全部结束。
+
+
+====================================================================
+第 4 章 · 宿主能力 vtable（XieHostApi）
+====================================================================
+
+必须原样声明这个结构体（偏移和尾部 reserved[4] 都不能动）：
+
+#include <stdint.h>
+
+typedef struct XieHostApi {
+    uint32_t api_version;                                                  // 偏移 0
+
+    int32_t (*read_mem)(uint64_t addr, uint32_t size, void* out_buf);      // 偏移 8
+    int32_t (*write_mem)(uint64_t addr, uint32_t size, const void* buf);   // 16
+    int64_t (*read_value)(uint64_t addr, uint32_t flags);                  // 24
+    int32_t (*write_value)(uint64_t addr, uint32_t flags, int64_t value);  // 32
+
+    char*   (*search)(const char* json);                                   // 40
+    void    (*toast)(const char* message);                                 // 48
+    void    (*log)(int32_t level, const char* message);                    // 56
+    int32_t (*pid)(void);                                                  // 64
+
+    void    (*host_free)(char* ptr);                                       // 72
+
+    void*   reserved[4];                                                   // 80（必须保留）
+} XieHostApi;
+
+-- 9 个能力详解 --
+
+read_mem(addr, size, out_buf)
+    从目标进程读 size 字节到 out_buf。
+    返回值 = **实际读取的字节数**（可能 short read，小于 size）；<0 表示失败。
+    你的代码必须以返回值为准，不要假设等于请求 size。
+
+write_mem(addr, size, buf)
+    返回值 = 实际写入字节数；<0 失败。
+
+read_value(addr, flags) / write_value(addr, flags, value)
+    按类型读写单个值。flags 低 4 位是类型编号：
+        0 = Byte(1字节)   1 = Word(int16,2)   2 = Dword(int32,4)
+        3 = Float(4)      4 = Qword(int64,8)  5 = Double(8)
+        6 = Xor(4，GG 特色编码值)
+
+search(json)
+    传入 JSON 描述搜索条件，返回 JSON 结果字符串。
+    返回的字符串由**宿主分配**，插件必须调用 host_free() 释放。
+
+toast(message) / log(level, message)
+    log 的 level：0=INFO 1=WARN 2=ERROR
+
+pid()
+    当前附加的目标进程 pid；未附加返回 0 或负数。
+
+host_free(ptr)
+    释放**宿主分配**的字符串（search 的返回值）。
+
+
+====================================================================
+第 5 章 · 完整示例 1：最小可编译插件
+====================================================================
+
+保存为 hello.c：
+
+------------------------------------------------------------------------
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define ABI 2
+
+typedef struct XieHostApi {
+    uint32_t api_version;
+    int32_t (*read_mem)(uint64_t, uint32_t, void*);
+    int32_t (*write_mem)(uint64_t, uint32_t, const void*);
+    int64_t (*read_value)(uint64_t, uint32_t);
+    int32_t (*write_value)(uint64_t, uint32_t, int64_t);
+    char*   (*search)(const char*);
+    void    (*toast)(const char*);
+    void    (*log)(int32_t, const char*);
+    int32_t (*pid)(void);
+    void    (*host_free)(char*);
+    void*   reserved[4];
+} XieHostApi;
+
+static const XieHostApi* g_host = NULL;
+
+static const char* MANIFEST =
+    "{\"id\":\"com.example.hello\",\"name\":\"Hello Plugin\",\"version\":\"1.0.0\","
+    "\"api\":2,\"entry\":\"lib/arm64-v8a/libhello.so\","
+    "\"commands\":[{\"cmd\":\"ping\",\"desc\":\"返回 pong\"}]}";
+
+__attribute__((visibility("default")))
+uint32_t xie_plugin_abi_version(void) { return ABI; }
+
+__attribute__((visibility("default")))
+const char* xie_plugin_manifest(void) { return MANIFEST; }
+
+__attribute__((visibility("default")))
+int32_t xie_plugin_on_load(const XieHostApi* host) {
+    g_host = host;
+    if (host && host->log) host->log(0, "hello plugin loaded");
+    return 0;
+}
+
+__attribute__((visibility("default")))
+char* xie_plugin_on_command(const char* json_in) {
+    const char* resp = "{\"ok\":true,\"msg\":\"pong\"}";
+    char* out = (char*)malloc(strlen(resp) + 1);
+    if (!out) return NULL;
+    memcpy(out, resp, strlen(resp) + 1);
+    return out;
+}
+
+__attribute__((visibility("default")))
+void xie_plugin_on_unload(void) { g_host = NULL; }
+
+__attribute__((visibility("default")))
+void xie_plugin_free_string(char* ptr) { if (ptr) free(ptr); }
+------------------------------------------------------------------------
+
+编译（Android NDK，arm64-v8a）：
+------------------------------------------------------------------------
+NDK=/path/to/android-ndk
+"$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang" \
+  -shared -fPIC -O2 -fvisibility=hidden hello.c -o libhello.so
+------------------------------------------------------------------------
+
+打包：
+------------------------------------------------------------------------
+mkdir -p pkg/lib/arm64-v8a
+cp libhello.so pkg/lib/arm64-v8a/
+cat > pkg/manifest.json <<'EOF'
+{"id":"com.example.hello","name":"Hello Plugin","version":"1.0.0","api":2,
+ "entry":"lib/arm64-v8a/libhello.so",
+ "commands":[{"cmd":"ping","desc":"返回 pong"}]}
+EOF
+cd pkg && zip -r ../hello.xplg manifest.json lib/
+------------------------------------------------------------------------
+
+
+====================================================================
+第 6 章 · 示例 2：读内存 + 改值
+====================================================================
+
+命令约定（你自己定，这里只是例子）：
+  读：{"cmd":"read","addr":"7f12345000","type":2}
+  写：{"cmd":"write","addr":"7f12345000","type":2,"value":999}
+
+char* xie_plugin_on_command(const char* json_in) {
+    if (!g_host || !json_in) return NULL;
+    char buf[160];
+
+    unsigned long long addr = 0;
+    unsigned type = 2;
+    long long value = 0;
+
+    if (strstr(json_in, "\"write\"")) {
+        if (sscanf(json_in,
+                   "{\"cmd\":\"write\",\"addr\":\"%llx\",\"type\":%u,\"value\":%lld",
+                   &addr, &type, &value) != 3) {
+            return dup_str("{\"ok\":false,\"msg\":\"bad params\"}");
+        }
+        int32_t w = g_host->write_value((uint64_t)addr, type, (int64_t)value);
+        snprintf(buf, sizeof(buf),
+                 "{\"ok\":%s,\"written\":%d}", w > 0 ? "true" : "false", w);
+        return dup_str(buf);
+    }
+
+    if (sscanf(json_in, "{\"cmd\":\"read\",\"addr\":\"%llx\",\"type\":%u",
+               &addr, &type) != 2) {
+        return dup_str("{\"ok\":false,\"msg\":\"bad params\"}");
+    }
+    int64_t v = g_host->read_value((uint64_t)addr, type);
+    snprintf(buf, sizeof(buf),
+             "{\"ok\":true,\"addr\":\"%llx\",\"value\":%lld}",
+             addr, (long long)v);
+    return dup_str(buf);
+}
+
+/* 小工具 */
+static char* dup_str(const char* s) {
+    size_t n = strlen(s) + 1;
+    char* p = (char*)malloc(n);
+    if (p) memcpy(p, s, n);
+    return p;
+}
+
+
+====================================================================
+第 7 章 · 示例 3：搜索
+====================================================================
+
+请求格式（宿主认的）：
+{
+  "type": "dword",        // byte | word | dword | float | qword | double | xor
+  "value": "123",         // 目标值（字符串；float 写小数）
+  "limit": 100,           // 最多返回条数
+  "range": "0-FFFFFFFF"   // 可选，地址范围
+}
+
+响应格式：
+{
+  "ok": true,
+  "count": 2,
+  "results": [
+    { "addr": "7f12345000", "value": "123" },
+    { "addr": "7f12346000", "value": "123" }
+  ]
+}
+
+调用示例：
+    char* result = g_host->search("{\"type\":\"dword\",\"value\":\"100\",\"limit\":50}");
+    if (result) {
+        /* 用 result */
+        g_host->host_free(result);    // 必须用 host_free 释放！
+    }
+
+注意：search 返回的字符串是**宿主分配**的，一律用 host_free 释放；
+      而 on_command 要返回给宿主的字符串必须由**插件自己 malloc**。
+      两种字符串绝不能混用，混用会导致崩溃。
+
+
+====================================================================
+第 8 章 · 后端插件（ABI v2，让插件提供内存通道）
+====================================================================
+
+用途：普通插件**用**宿主的内存通道；后端插件**提供**内存通道。
+用户自带的驱动/通道可以写成后端插件，宿主就优先走它，不依赖内置驱动。
+
+除了第 3 章的 6 个符号，还要额外导出这 7 个（缺一个都不会被登记）：
+
+int32_t     xie_backend_api_version(void);     // 必须返回 1
+int32_t     xie_backend_attach(int32_t pid);   // 0 = 成功
+void        xie_backend_detach(void);
+int32_t     xie_backend_read_mem(uint64_t addr, uint32_t size, void* out_buf);
+            // 返回**实际读取字节数**（short read 语义），<0 失败
+int32_t     xie_backend_write_mem(uint64_t addr, uint32_t size, const void* buf);
+            // 返回实际写入字节数，<0 失败
+const char* xie_backend_last_error(void);      // 失败原因（UTF-8 字符串）
+char*       xie_backend_get_regions(void);     // 返回 JSON 数组；宿主用 host_free 释放
+
+xie_backend_get_regions() 返回格式：
+[
+  {"start":"12c00000","end":"12c40000","perms":"rw-","path":"[anon:libc_malloc]"},
+  {"start":"7f00000000","end":"7f00100000","perms":"r-x","path":"/system/lib64/libc.so"}
+]
+字段：
+  start/end  十六进制字符串（不带 0x），区间 [start, end)
+  perms      rwx 三位，无权限用 -
+  path       可省略或空串（匿名内存）
+
+后端插件限制：
+• 不支持原生批量扫描 / 冻结 / 原生指针搜索（supportsNativeScan=false）。
+  宿主的扫描器会跑在你的读通道之上，性能取决于你的实现。
+• 用户必须在 App 扩展页手动打开「插件作为内核通道」并信任该插件
+  （用 so 文件的 SHA-256 绑定；换包后必须重新信任）。
+• 与宿主同进程，插件崩溃 = 宿主崩溃。
+
+
+====================================================================
+第 9 章 · 自己写内核驱动，让修改器识别（重点）
+====================================================================
+
+如果你的机器上有自己写的内核模块（.ko），想让 xie 直接用你的驱动，
+**不需要写插件**，只要让驱动实现 xie 的 ioctl 协议即可被自动识别。
+
+--------------------------------------------------------------------
+9.1 识别机制：修改器怎么找你的驱动
+--------------------------------------------------------------------
+
+修改器启动 root 通道后，会按下面顺序探测：
+
+① 打开设备节点：/dev/xie
+   open("/dev/xie", O_RDWR)
+   • 不存在 → 报 ENOENT「驱动未加载」
+   • 权限必须是 0600 且 owner=root，否则 uid=0 才能打开
+
+② PING 自证（防误认别的设备）：
+   long magic = ioctl(fd, XIE_CMD_PING, 0);
+   if (magic != 0x58494521) → 判定「不是 xie 驱动」，放弃
+   0x58494521 就是 ASCII 的 "XIE!"
+
+③ 读能力信息：
+   ioctl(fd, XIE_CMD_INFO, &info);   // struct xie_info，72 字节
+
+只要这三步都通过，修改器就会把你的驱动当作可用通道，
+后续所有读写走你的驱动（不再用 /proc/pid/mem）。
+
+--------------------------------------------------------------------
+9.2 你需要实现的 ioctl 命令号
+--------------------------------------------------------------------
+
+节点：/dev/xie（字符设备，0600 root:root）
+
+命令号（直接填这些值，不要自己 _IOW 生成）：
+
+  XIE_CMD_PING      = 0xE74A11C3    无参数；返回值必须 == 0x58494521
+  XIE_CMD_READ      = 0xE791B2F5    参数 struct xie_req*   (24 字节)
+  XIE_CMD_WRITE     = 0xE7C3D467    参数 struct xie_req*   (24 字节)
+  XIE_CMD_BREAD     = 0xE7F58A19    参数 struct xie_batch* (40 字节)
+  XIE_CMD_BWRITE    = 0xE72E6B8D    参数 struct xie_batch* (40 字节)
+  XIE_CMD_INFO      = 0xE5A17001    参数 struct xie_info*  (72 字节，输出)
+  XIE_CMD_SET_MODE  = 0xE5A17002    参数 struct xie_setmode* (8 字节)
+  XIE_CMD_SET_OPT   = 0xE5A17003    参数 struct xie_setopt* (16 字节)
+  XIE_CMD_VMA_COUNT = 0xE5A17004    VMA 总数 + 建议缓冲（可选）
+  XIE_CMD_VMA_LIST  = 0xE5A17005    从 start_idx 起打包一批 VMA（可选）
+
+最小可用集合：PING + READ + WRITE + INFO。
+剩下的是性能优化（批量、内核态 VMA 遍历），不实现也能跑，
+修改器会自动降级（批量改逐条、VMA 走 /proc/pid/maps）。
+
+--------------------------------------------------------------------
+9.3 数据结构（必须字节级一致）
+--------------------------------------------------------------------
+
+struct xie_req {            // 24 字节
+    int32_t  pid;           // 目标进程 pid
+    uint32_t size;          // 字节数（<= XIE_MAX_XFER = 4MB）
+    uint64_t addr;          // 目标地址
+    uint64_t buf;           // 用户态缓冲区地址
+};
+
+struct xie_batch {          // 40 字节
+    int32_t  pid;
+    uint32_t count;         // 条数（<= XIE_MAX_BATCH = 256）
+    uint64_t addrs;         // uint64_t 数组的用户地址
+    uint64_t bufs;          // 缓冲区地址数组的用户地址
+    uint64_t sizes;         // uint32_t 数组的用户地址
+    uint64_t done;          // 输出：实际完成的条数
+};
+
+struct xie_info {           // 72 字节，全部输出
+    uint32_t version;       // 协议版本，填 5
+    uint32_t flags;         // 0x00000001 = 支持 FAST 路径
+    uint32_t mode;          // 当前工作模式
+    uint32_t max_xfer;      // 单条上限，建议 4*1024*1024
+    uint32_t max_batch;     // 批量上限，建议 256
+    uint32_t reserved0;
+    uint64_t ops;           // 累计操作数（统计用，可填 0）
+    uint64_t bytes;         // 累计字节数
+    uint64_t fast_ok;       // 快速路径成功次数
+    uint64_t fast_fallback; // 快速路径回退次数
+    uint64_t mismatch;      // 对拍不一致次数
+    uint64_t reserved1;
+};
+
+struct xie_setmode {        // 8 字节
+    uint32_t mode;
+    uint32_t reserved;
+};
+
+--------------------------------------------------------------------
+9.4 工作模式（修改器可切换）
+--------------------------------------------------------------------
+
+XIE_MODE_AUTO      = 0   读走快速路径，写走 access_process_vm（推荐日常）
+XIE_MODE_FAST      = 1   读写都走快速路径
+XIE_MODE_LEGACY    = 2   纯 access_process_vm（最稳、最慢）
+XIE_MODE_PARANOID  = 3   双路径对拍（调试用，会自动发现不一致）
+
+你的驱动可以只实现 LEGACY 语义（全部走 access_process_vm），
+FAST 不实现就把 flags 里的 FAST_SUPPORTED 置 0，修改器会自动只用 LEGACY。
+
+--------------------------------------------------------------------
+9.5 返回值约定
+--------------------------------------------------------------------
+
+PING         返回 0x58494521（long）
+READ/WRITE   返回实际传输字节数（>=0）；失败返回负数 -errno
+BREAD/BWRITE 返回实际完成的条数（>=0）；失败返回负数 -errno
+INFO         返回 0 成功，负数失败
+SET_MODE     返回 0 成功，负数失败
+
+常见错误码（返回 -errno）：
+  -ENOENT  (-2)   目标进程不存在
+  -EINVAL  (-22)  参数非法（pid<=0、size 超限、addr 为 0）
+  -EIO     (-5)   读取目标内存失败（地址未映射）
+  -ENOTTY  (-25)  驱动不认识这个命令（修改器据此自动降级）
+
+--------------------------------------------------------------------
+9.6 关键实现要点（照着做就不会错）
+--------------------------------------------------------------------
+
+① 必须校验目标进程 pid 存在（find_task_by_vpid / get_pid_task）。
+② 地址访问必须用 access_process_vm（或内核等价 API），
+   不要自己 mmap 目标进程，会留下痕迹。
+③ 指针参数（buf/addrs/bufs/sizes）是**用户态地址**，
+   必须用 copy_from_user / copy_to_user 拷贝，不能直接解引用。
+④ 单条 size 超过 XIE_MAX_XFER(4MB) 直接返回 -EINVAL。
+⑤ 批量 count 超过 XIE_MAX_BATCH(256) 直接返回 -EINVAL。
+⑥ 不要在 ioctl 里睡眠太久；大批量请让用户态拆成多次调用。
+⑦ 不要在驱动里记录 pid/访问日志（避免暴露）。
+⑧ PING 的返回值必须是 0x58494521，不是 0，也不是 1。
+
+--------------------------------------------------------------------
+9.7 对接成功的表现
+--------------------------------------------------------------------
+
+• App 主页「驱动卡片」会显示：驱动名称、内核版本、运行状态
+• 日志里出现：Attached pid=xxxxx via RootDaemonBackend ... driver=...
+• 附加进程不再依赖 /proc/pid/mem，即使 App 没有 read 权限也能读写
+
+如果识别不到，按顺序排查：
+1. ls -l /dev/xie   → 节点是否存在、权限是否 0600 root:root
+2. insmod 是否成功  → dmesg | grep xie
+3. ioctl PING 返回值是不是 0x58494521（可以写个小工具单独测）
+4. SELinux 是否拦住  → 需要 allow 规则，否则 uid=0 也打不开
+5. 结构体大小是否对  → 24/40/72 字节，多一个字段就全错
+
+
+====================================================================
+第 10 章 · 不想写内核驱动？用后端插件对接（用户态）
+====================================================================
+
+如果目标进程的内存你能通过别的途径读写（比如：
+• 已经有别的 root 通道
+• 用 process_vm_readv 配合 su 权限
+• 通过你自己的守护进程
+），那就**不用写 .ko**，写一个后端插件即可。
+
+步骤：
+1. 按第 8 章导出 13 个符号（6 个基础 + 7 个 backend）
+2. xie_backend_attach(pid) 里建立你自己的通道
+3. xie_backend_read_mem / write_mem 实现真实读写
+4. xie_backend_get_regions 返回 /proc/<pid>/maps 解析结果
+5. 把 .so 打包成 .xplg，在 App 扩展页导入
+6. 扩展页打开「插件作为内核通道」，信任该插件
+7. 之后附加进程时，宿主会优先走你的插件通道
+
+最小骨架：
+------------------------------------------------------------------------
+static int g_pid = 0;
+static char g_err[128];
+
+int32_t xie_backend_api_version(void) { return 1; }
+
+int32_t xie_backend_attach(int32_t pid) {
+    g_pid = pid;
+    /* 建立你自己的通道，例如 open("/proc/<pid>/mem")、
+       或连你自己的守护进程 */
+    return 0;   // 0 = 成功
+}
+
+void xie_backend_detach(void) { g_pid = 0; }
+
+int32_t xie_backend_read_mem(uint64_t addr, uint32_t size, void* out) {
+    if (g_pid <= 0) return -1;
+    /* 你的读取实现，必须返回**实际读取字节数** */
+    return (int32_t)your_read(g_pid, addr, size, out);
+}
+
+int32_t xie_backend_write_mem(uint64_t addr, uint32_t size, const void* buf) {
+    if (g_pid <= 0) return -1;
+    return (int32_t)your_write(g_pid, addr, size, buf);
+}
+
+const char* xie_backend_last_error(void) { return g_err; }
+
+char* xie_backend_get_regions(void) {
+    /* 返回 malloc 的 JSON 数组字符串，宿主会用 host_free 释放 */
+    const char* json = "[{\"start\":\"12c00000\",\"end\":\"12c40000\","
+                       "\"perms\":\"rw-\",\"path\":\"[anon]\"}]";
+    char* p = (char*)malloc(strlen(json) + 1);
+    if (p) strcpy(p, json);
+    return p;
+}
+------------------------------------------------------------------------
+
+
+====================================================================
+第 11 章 · 常见错误排查
+====================================================================
+
+导入失败「插件缺少必需符号」
+  → 少了 6 个符号之一。检查：nm -D --defined-only libxxx.so
+
+导入失败「ABI 版本不受支持」
+  → xie_plugin_abi_version() 返回了 0 或 >=3。返回 2（或 1）。
+
+符号存在但 dlsym 找不到
+  → 符号被 visibility=hidden 隐藏。每个导出函数都要加
+     __attribute__((visibility("default")))
+
+加载成功但命令点了没反应
+  → on_command 返回 NULL，或 manifest 里 commands[].cmd 与代码判断的
+     字符串不一致。
+
+读了内存但值不对
+  → 忽略了 short read。以 read_mem 返回值为准，不要假设等于请求 size。
+
+插件导致 App 闪退
+  → 插件崩溃 / 线程没在 on_unload 前结束。崩溃点在插件内，宿主无法隔离。
+
+后端插件没被识别
+  → 7 个 xie_backend_* 没全部导出，或 xie_backend_api_version() 不是 1。
+     用 nm -D 核对 7 个符号。
+
+验证符号是否齐全：
+  nm -D --defined-only libhello.so | grep -E "xie_plugin_|xie_backend_"
+  应该看到 6 个（后端插件再加 7 个）
+
+
+====================================================================
+第 12 章 · 复制给 AI 的提示词模板
+====================================================================
+
+（把下面整段复制，把【】里的内容换成你的需求）
+
+--------------------------- 提示词开始 ---------------------------
+我要给 Android 内存修改器 xie 写一个插件。请先读下面这份 ABI 说明，
+然后给我完整可编译的源码。
+
+【插件目标】
+【在这里写你要的功能，例如：搜索 dword 值 100，把所有命中地址改成 999】
+
+【环境约束】
+- Android minSdk 24，主力架构 arm64-v8a，C（C99）或 C++20
+- 插件会被宿主 dlopen 加载，同进程运行，无沙箱
+- 编译命令：
+  $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang \
+    -shared -fPIC -O2 -fvisibility=hidden
+- 打包：.xplg = zip（manifest.json + lib/<abi>/*.so）
+
+【必须导出的 6 个符号】
+uint32_t xie_plugin_abi_version(void);         // 返回 2
+const char* xie_plugin_manifest(void);         // 静态 JSON 字符串
+int32_t xie_plugin_on_load(const XieHostApi* host);
+char* xie_plugin_on_command(const char* json_in);  // malloc 分配返回值
+void xie_plugin_on_unload(void);
+void xie_plugin_free_string(char* ptr);
+
+【可用宿主能力（XieHostApi vtable）】
+int32_t read_mem(uint64_t addr, uint32_t size, void* out_buf);  // 返回实际字节数
+int32_t write_mem(uint64_t addr, uint32_t size, const void* buf);
+int64_t read_value(uint64_t addr, uint32_t flags);   // flags 低4位 = 类型
+int32_t write_value(uint64_t addr, uint32_t flags, int64_t value);
+char*   search(const char* json);      // 宿主分配，用 host_free 释放
+void    toast(const char* message);
+void    log(int32_t level, const char* message);   // 0=INFO 1=WARN 2=ERROR
+int32_t pid(void);
+void    host_free(char* ptr);
+
+【flags 类型编号】0=Byte 1=Word 2=Dword 3=Float 4=Qword 5=Double 6=Xor
+
+【XieHostApi 结构体（必须原样声明）】
+typedef struct XieHostApi {
+    uint32_t api_version;
+    int32_t (*read_mem)(uint64_t, uint32_t, void*);
+    int32_t (*write_mem)(uint64_t, uint32_t, const void*);
+    int64_t (*read_value)(uint64_t, uint32_t);
+    int32_t (*write_value)(uint64_t, uint32_t, int64_t);
+    char*   (*search)(const char*);
+    void    (*toast)(const char*);
+    void    (*log)(int32_t, const char*);
+    int32_t (*pid)(void);
+    void    (*host_free)(char*);
+    void*   reserved[4];
+} XieHostApi;
+
+【输出要求】
+1. 完整的一个 .c 文件（含 XieHostApi 结构体，不要省略）
+2. 完整的 manifest.json
+3. 一条能直接跑的编译命令
+4. 打包成 .xplg 的命令
+5. 说明哪些地方需要 root/后端能力
+
+【硬性约束】
+- 所有导出符号必须 __attribute__((visibility("default")))
+- XieHostApi 必须原样声明（含尾部 void* reserved[4]）
+- 插件 malloc 的字符串由 xie_plugin_free_string 释放；
+  宿主分配的由 host_free 释放，绝不能混用
+--------------------------- 提示词结束 ---------------------------
+
+
+--------------------------------------------------------------------
+【版本信息】
+插件 ABI 版本：2（兼容 1）
+后端契约版本：1
+驱动协议版本：5
+驱动版本号：7
+文档对应 App 版本：3.2+
+--------------------------------------------------------------------
