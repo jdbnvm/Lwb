@@ -1,0 +1,19 @@
+version: 2.12.1
+apkFileName: a31b8da0-5f2b-4ec4-b623-af1bf69aed8b_浮窗工坊-v1.2.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 36
+packageInfo:
+  forcedPackageId: 127
+versionInfo:
+  versionCode: 4
+  versionName: 1.2
+doNotCompress:
+- arsc
+- png
+- so
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm

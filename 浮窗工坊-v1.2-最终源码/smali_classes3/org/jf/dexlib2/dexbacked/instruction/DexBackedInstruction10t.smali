@@ -1,0 +1,40 @@
+.class public Lorg/jf/dexlib2/dexbacked/instruction/DexBackedInstruction10t;
+.super Lorg/jf/dexlib2/dexbacked/instruction/DexBackedInstruction;
+.source "DexBackedInstruction10t.java"
+
+# interfaces
+.implements Lorg/jf/dexlib2/iface/instruction/formats/Instruction10t;
+
+
+# direct methods
+.method public constructor <init>(Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;Lorg/jf/dexlib2/Opcode;I)V
+    .locals 0
+
+    .line 44
+    invoke-direct {p0, p1, p2, p3}, Lorg/jf/dexlib2/dexbacked/instruction/DexBackedInstruction;-><init>(Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;Lorg/jf/dexlib2/Opcode;I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getCodeOffset()I
+    .locals 1
+
+    .line 48
+    iget-object v0, p0, Lorg/jf/dexlib2/dexbacked/instruction/DexBackedInstruction10t;->dexFile:Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;
+
+    invoke-virtual {v0}, Lorg/jf/dexlib2/dexbacked/DexBackedDexFile;->getDataBuffer()Lorg/jf/dexlib2/dexbacked/DexBuffer;
+
+    move-result-object v0
+
+    iget p0, p0, Lorg/jf/dexlib2/dexbacked/instruction/DexBackedInstruction10t;->instructionStart:I
+
+    add-int/lit8 p0, p0, 0x1
+
+    invoke-virtual {v0, p0}, Lorg/jf/dexlib2/dexbacked/DexBuffer;->readByte(I)I
+
+    move-result p0
+
+    return p0
+.end method

@@ -1,0 +1,145 @@
+.class public final Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+.super Lcom/reandroid/arsc/value/ResConfig$Flag;
+.source "ResConfig.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/reandroid/arsc/value/ResConfig;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "ColorModeHdr"
+.end annotation
+
+
+# static fields
+.field public static final HIGHDR:Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+.field public static final LOWDR:Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+.field public static final MASK:I = 0xc
+
+.field public static final VALUES:[Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
+
+    .line 1189
+    new-instance v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    const-string v1, "lowdr"
+
+    const/4 v2, 0x4
+
+    invoke-direct {v0, v1, v2}, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->LOWDR:Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    .line 1190
+    new-instance v1, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    const-string v2, "highdr"
+
+    const/16 v3, 0x8
+
+    invoke-direct {v1, v2, v3}, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;-><init>(Ljava/lang/String;I)V
+
+    sput-object v1, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->HIGHDR:Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    .line 1191
+    filled-new-array {v0, v1}, [Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->VALUES:[Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    return-void
+.end method
+
+.method private constructor <init>(Ljava/lang/String;I)V
+    .locals 0
+
+    .line 1196
+    invoke-direct {p0, p1, p2}, Lcom/reandroid/arsc/value/ResConfig$Flag;-><init>(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+.method public static fromQualifiers(Ljava/lang/String;)Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+    .locals 1
+
+    .line 1205
+    sget-object v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->VALUES:[Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    invoke-static {v0, p0}, Lcom/reandroid/arsc/value/ResConfig$Flag;->fromQualifiers([Lcom/reandroid/arsc/value/ResConfig$Flag;Ljava/lang/String;)Lcom/reandroid/arsc/value/ResConfig$Flag;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    return-object p0
+.end method
+
+.method public static fromQualifiers([Ljava/lang/String;)Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+    .locals 1
+
+    .line 1208
+    sget-object v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->VALUES:[Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    invoke-static {v0, p0}, Lcom/reandroid/arsc/value/ResConfig$Flag;->fromQualifiers([Lcom/reandroid/arsc/value/ResConfig$Flag;[Ljava/lang/String;)Lcom/reandroid/arsc/value/ResConfig$Flag;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    return-object p0
+.end method
+
+.method public static update(Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;I)I
+    .locals 1
+
+    const/16 v0, 0xc
+
+    .line 1211
+    invoke-static {v0, p0, p1}, Lcom/reandroid/arsc/value/ResConfig$Flag;->update(ILcom/reandroid/arsc/value/ResConfig$Flag;I)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static valueOf(I)Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+    .locals 2
+
+    .line 1199
+    sget-object v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->VALUES:[Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    const/16 v1, 0xc
+
+    invoke-static {v0, v1, p0}, Lcom/reandroid/arsc/value/ResConfig$Flag;->valueOf([Lcom/reandroid/arsc/value/ResConfig$Flag;II)Lcom/reandroid/arsc/value/ResConfig$Flag;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    return-object p0
+.end method
+
+.method public static valueOf(Ljava/lang/String;)Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+    .locals 1
+
+    .line 1202
+    sget-object v0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;->VALUES:[Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    invoke-static {v0, p0}, Lcom/reandroid/arsc/value/ResConfig$Flag;->valueOf([Lcom/reandroid/arsc/value/ResConfig$Flag;Ljava/lang/String;)Lcom/reandroid/arsc/value/ResConfig$Flag;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/reandroid/arsc/value/ResConfig$ColorModeHdr;
+
+    return-object p0
+.end method
