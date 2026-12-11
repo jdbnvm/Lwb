@@ -1,0 +1,22 @@
+# 由 FrpGo 生成（与 App 内部生成逻辑一致）
+serverAddr = "127.0.0.1"
+serverPort = 7000
+auth.method = "token"
+auth.token = "test123"
+loginFailExit = false
+log.level = "info"
+log.to = "console"
+
+[[proxies]]
+name = "web"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8080
+remotePort = 18080
+
+[[proxies]]
+name = "game-udp"
+type = "udp"
+localIP = "127.0.0.1"
+localPort = 8081
+remotePort = 18081

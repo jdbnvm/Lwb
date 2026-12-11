@@ -1,0 +1,6 @@
+bindAddr = "127.0.0.1"
+bindPort = 7000
+auth.method = "token"
+auth.token = "test123"
+log.to = "console"
+log.level = "info"
